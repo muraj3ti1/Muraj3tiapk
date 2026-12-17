@@ -32,7 +32,7 @@ if act and "launchMode" not in act.group(0):
     changed.append("singleTask")
 
 # 3) الأذونات (جديد)
-for perm in ("android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS"):
+for perm in ("android.permission.RECORD_AUDIO", "android.permission.MODIFY_AUDIO_SETTINGS", "android.permission.ACCESS_NETWORK_STATE"):
     if perm not in src:
         m = re.search(r"<manifest\b[^>]*>", src)
         if not m:

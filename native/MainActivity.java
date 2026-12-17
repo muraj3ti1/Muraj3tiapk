@@ -24,9 +24,9 @@ import com.getcapacitor.BridgeActivity;
  */
 public class MainActivity extends BridgeActivity {
 
-    private static final long MIN_SHOW_MS = 700;   // أقل مدة عرض لتفادي الوميض
+    private static final long MIN_SHOW_MS = 250;   // أقل مدة عرض لتفادي الوميض
     private static final long MAX_SHOW_MS = 9000;  // حدّ أقصى إن تعذّر التحميل
-    private static final long FADE_MS = 400;
+    private static final long FADE_MS = 200;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private ImageView splash;
