@@ -10,7 +10,7 @@
 
   var TX = {
     ar: { seg1: "قرآني", seg2: "مصحفي", back: "رجوع", search: "بحث", settings: "الإعدادات", juz: "الجزء", page: "صفحة", ayah: "آية",
-      title: "المصحف", sTitle: "إعدادات المصحف", colors: "ألوان التجويد", bg: "خلفية الصفحة", paper: "ورقي", white: "أبيض", night: "ليلي", black: "أسود",
+      title: "المصحف", zin: "تكبير", zout: "تصغير", zreset: "إعادة الحجم الأصلي", sTitle: "إعدادات المصحف", colors: "ألوان التجويد", bg: "خلفية الصفحة", paper: "ورقي", white: "أبيض", night: "ليلي", black: "أسود",
       view: "عرض الصفحة", full: "كاملة على الشاشة", scroll: "ملء العرض", info: "إظهار رأس الصفحة وتذييلها", awake: "إبقاء الشاشة مضيئة", reset: "إعادة الضبط", done: "تم",
       ph: "ابحث عن كلمة في القرآن…", res: "نتيجة", more: "عرض المزيد", none: "لا توجد نتائج", min: "اكتب حرفين على الأقل", prep: "جارٍ تجهيز البحث…",
       loadFail: "تعذّر تحميل نص القرآن للبحث. تحقق من الاتصال ثم أعد المحاولة.", fontFail: "تعذّر تحميل خط هذه الصفحة. تحقق من الاتصال.", retry: "إعادة المحاولة",
@@ -18,9 +18,9 @@
       auto: "تلقائي", frame: "لون الإطار", size: "حجم الخط", lsp: "تباعد الأسطر", big: "كبير", mid: "متوسط", sml: "صغير", tight: "متقارب", norm: "عادي", loose: "متباعد", none: "بدون",
       green: "أخضر", gold: "ذهبي", blue: "أزرق", brown: "بني", cream: "ورقي", sand: "بيج", mint: "أخضر فاتح", gray: "رمادي",
       noteQ: "قرآني: للمراجعة والحفظ والتسميع، بألوان التجويد ومهامك اليومية.", noteM: "مصحفي: للقراءة فقط، صفحة كاملة على الشاشة مع بحث وإعدادات.",
-      autoTurn: "قلب الصفحة تلقائيًا عند إنهاء القراءة", turning: "ننتقل إلى الصفحة التالية…", tilReady: "المحرك جاهز. اضغط الميكروفون للبدء.", mRead: "قراءة", mStudy: "حفظ", mReview: "مراجعة", mTasmee: "تسميع", today: "مهام اليوم", guide: "دليل التجويد", goto: "الانتقال إلى", hifzPos: "موضع حفظي", rvPos: "موضع مراجعتي", lastRead: "آخر قراءة", go: "اذهب", pageNo: "رقم الصفحة", rep: "التكرار", repAdd: "+١ تكرار", repHint: "كرّر الصفحة ٩ مرات للحفظ", repDone: "اكتملت ٩ تكرارات", ayah: "آية", robotDef: "المسمّع الآلي", micHintF: "اضغطي الميكروفون وسمّعي من حفظك",  showAll: "أظهر الكل", hideAll: "أخفِ الكل", nextAya: "الآية التالية", revealPage: "اكشف", okBtn: "بلا خطأ", badBtn: "أخطأت", lastTas: "آخر تسميع", tasOk: "بلا خطأ", tasBad: "بأخطاء", mic: "ابدأ", micStop: "إيقاف", from: "ابدأ من", anyPos: "اقرأ من أي موضع في الصفحة وسأتابعك من حيث تبدأ…", micHint: "اضغط الميكروفون وسمّع من حفظك", listening: "أسمعك… ", words: "كلمة", errs: "أخطاء", stopped: "تم الإيقاف", doneOk: "أحسنت! أتممت الصفحة بلا أخطاء ✓", doneErr: "أتممت الصفحة، وعدد الأخطاء: %n", noSR: "متصفحك لا يدعم التعرّف على الصوت. جرّب Chrome، أو استخدم التسميع اليدوي.", micDenied: "لم يُسمح باستخدام الميكروفون. فعّله من إعدادات المتصفح.", srErr: "تعذّر التعرّف على الصوت. تحقق من الإنترنت.", prepText: "جارٍ تجهيز النص…", textFail: "تعذّر تحميل نص القرآن اللازم للتسميع الآلي.", finStudy: "أنهيت حفظي", finReview: "أنهيت مراجعتي", finTasmee: "أنهيت تسميعي", finUndo: "إلغاء", yourSec: "هذا قسمك الحالي", optional: "اختياري", recorded: "سُجّل", dayDone: "وأنهيت يومك كاملًا 🎉", noPlan: "لم تضبط موضع حفظك بعد، فلا توجد مهام لليوم.", taskRead: "اقرأ", taskReview: "راجع", taskTasmee: "سمّع", taskAuto: "آلي", kahfSet: "تذكير سورة الكهف كل جمعة", kahfT: "جمعة مباركة", kahfH: "قال ﷺ: «مَنْ قَرَأَ سُورَةَ الْكَهْفِ يَوْمَ الْجُمُعَةِ أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ»", kahfSrc: "رواه الحاكم والبيهقي وصححه الألباني", kahfGo: "اقرأها الآن", kahfLater: "لاحقًا" },
+      autoTurn: "قلب الصفحة تلقائيًا عند إنهاء القراءة", turning: "ننتقل إلى الصفحة التالية…", tilReady: "المحرك جاهز. اضغط الميكروفون للبدء.", mRead: "قراءة", mStudy: "حفظ", mReview: "مراجعة", mTasmee: "تسميع", today: "مهام اليوم", guide: "دليل التجويد", goto: "الانتقال إلى", hifzPos: "موضع حفظي", rvPos: "موضع مراجعتي", lastRead: "آخر قراءة", go: "اذهب", pageNo: "رقم الصفحة", rep: "التكرار", repAdd: "+١ تكرار", repHint: "كرّر الصفحة ٩ مرات للحفظ", repDone: "اكتملت ٩ تكرارات", ayah: "آية", robotDef: "المسمّع الآلي", micHintF: "اضغطي الميكروفون وسمّعي من حفظك",  showAll: "أظهر الكل", hideAll: "أخفِ الكل", nextAya: "الآية التالية", revealPage: "اكشف", okBtn: "بلا خطأ", badBtn: "أخطأت", lastTas: "آخر تسميع", tasOk: "بلا خطأ", tasBad: "بأخطاء", mic: "ابدأ", micStop: "إيقاف", from: "ابدأ من", anyPos: "اقرأ من أي موضع في الصفحة وسأتابعك من حيث تبدأ…", micHint: "اضغط الميكروفون وسمّع من حفظك", listening: "أسمعك… ", words: "كلمة", errs: "أخطاء", stopped: "تم الإيقاف", doneOk: "أحسنت! أتممت الصفحة بلا أخطاء ✓", doneErr: "أتممت الصفحة، وعدد الأخطاء: %n", noSR: "متصفحك لا يدعم التعرّف على الصوت. جرّب Chrome، أو استخدم التسميع اليدوي.", micDenied: "لم يُسمح باستخدام الميكروفون. فعّله من إعدادات المتصفح.", srErr: "تعذّر التعرّف على الصوت. تحقق من الإنترنت، أو نزّل محرك التسميع الذكي من «الإعدادات» ليعمل بلا إنترنت.", prepText: "جارٍ تجهيز النص…", textFail: "تعذّر تحميل نص القرآن اللازم للتسميع الآلي.", finStudy: "أنهيت حفظي", finReview: "أنهيت مراجعتي", finTasmee: "أنهيت تسميعي", wPart: "كم أنهيت؟", wRead: "قراءة", wAuto: "مع المسمّع الآلي", wTitle: "ورد اليوم", wFin: "أنهيت وردي", wUndo: "إلغاء", wDone: "سُجّل وردك اليوم", wLast: "أتممت صفحات وردك — اضغط «أنهيت وردي»", wHint: "اقرأ بصوتك وسأتابعك كلمةً كلمة", wGo: "اذهب إلى وردي", wPg: "صفحة", wOf: "من", wMap: "خريطة الحصاد", wMore: "متابعة القراءة", wSec: "وردك الموسمي", finUndo: "إلغاء", yourSec: "هذا قسمك الحالي", optional: "اختياري", recorded: "سُجّل", dayDone: "وأنهيت يومك كاملًا 🎉", noPlan: "لم تضبط موضع حفظك بعد، فلا توجد مهام لليوم.", taskRead: "اقرأ", taskReview: "راجع", taskTasmee: "سمّع", taskAuto: "آلي", kahfSet: "تذكير سورة الكهف كل جمعة", kahfT: "جمعة مباركة", kahfH: "قال ﷺ: «مَنْ قَرَأَ سُورَةَ الْكَهْفِ يَوْمَ الْجُمُعَةِ أَضَاءَ لَهُ مِنَ النُّورِ مَا بَيْنَ الْجُمُعَتَيْنِ»", kahfSrc: "رواه الحاكم والبيهقي وصححه الألباني", kahfGo: "اقرأها الآن", kahfLater: "لاحقًا" },
     en: { seg1: "Quran", seg2: "My Mushaf", back: "Back", search: "Search", settings: "Settings", juz: "Juz", page: "Page", ayah: "Verse",
-      title: "Mushaf", sTitle: "Mushaf settings", colors: "Tajweed colours", bg: "Page background", paper: "Paper", white: "White", night: "Night", black: "Black",
+      title: "Mushaf", zin: "Zoom in", zout: "Zoom out", zreset: "Reset zoom", sTitle: "Mushaf settings", colors: "Tajweed colours", bg: "Page background", paper: "Paper", white: "White", night: "Night", black: "Black",
       view: "Page view", full: "Whole page", scroll: "Full width", info: "Show page header and footer", awake: "Keep screen on", reset: "Reset", done: "Done",
       ph: "Search a word in the Quran…", res: "results", more: "Show more", none: "No results", min: "Type at least two letters", prep: "Preparing search…",
       loadFail: "Could not load the Quran text for search. Check your connection and try again.", fontFail: "Could not load this page's font. Check your connection.", retry: "Retry",
@@ -28,7 +28,7 @@
       auto: "Auto", frame: "Frame colour", size: "Text size", lsp: "Line spacing", big: "Large", mid: "Medium", sml: "Small", tight: "Tight", norm: "Normal", loose: "Loose", none: "None",
       green: "Green", gold: "Gold", blue: "Blue", brown: "Brown", cream: "Cream", sand: "Sand", mint: "Mint", gray: "Gray",
       noteQ: "Qurani: for review, memorisation and recitation, with tajweed colours and your daily tasks.", noteM: "My Mushaf: for reading only, a full page on screen with search and settings.",
-      autoTurn: "Turn the page automatically when I finish reading", turning: "Moving to the next page…", tilReady: "Engine ready. Tap the mic to start.", mRead: "Read", mStudy: "Memorize", mReview: "Review", mTasmee: "Recite", today: "Today's tasks", guide: "Tajweed guide", goto: "Go to", hifzPos: "My memorization spot", rvPos: "My review spot", lastRead: "Last read", go: "Go", pageNo: "Page number", rep: "Repetitions", repAdd: "+1 rep", repHint: "Repeat the page 9 times to memorize", repDone: "9 repetitions done", ayah: "Verse", robotDef: "Auto Reciter", micHintF: "Tap the mic and recite from memory",  showAll: "Show all", hideAll: "Hide all", nextAya: "Next verse", revealPage: "Reveal", okBtn: "No mistakes", badBtn: "Mistakes", lastTas: "Last recital", tasOk: "No mistakes", tasBad: "With mistakes", mic: "Start", micStop: "Stop", from: "Start from", anyPos: "Read from anywhere on the page and I will follow you from where you start…", micHint: "Tap the mic and recite from memory", listening: "Listening… ", words: "words", errs: "Mistakes", stopped: "Stopped", doneOk: "Well done! Page completed with no mistakes ✓", doneErr: "Page completed. Mistakes: %n", noSR: "Your browser does not support speech recognition. Try Chrome, or use manual recital.", micDenied: "Microphone access was denied. Enable it in browser settings.", srErr: "Speech recognition failed. Check your connection.", prepText: "Preparing text…", textFail: "Could not load the Quran text needed for auto recital.", finStudy: "I finished memorizing", finReview: "I finished reviewing", finTasmee: "I finished reciting", finUndo: "Undo", yourSec: "your current section", optional: "optional", recorded: "Recorded", dayDone: "and you finished your whole day 🎉", noPlan: "You have not set your memorization spot yet, so there are no tasks today.", taskRead: "Read", taskReview: "Review", taskTasmee: "Recite", taskAuto: "Auto", kahfSet: "Friday reminder for Surat Al-Kahf", kahfT: "Blessed Friday", kahfH: "The Prophet ﷺ said: whoever reads Surat Al-Kahf on Friday, a light will shine for him between the two Fridays.", kahfSrc: "Narrated by Al-Hakim and Al-Bayhaqi", kahfGo: "Read it now", kahfLater: "Later" }
+      autoTurn: "Turn the page automatically when I finish reading", turning: "Moving to the next page…", tilReady: "Engine ready. Tap the mic to start.", mRead: "Read", mStudy: "Memorize", mReview: "Review", mTasmee: "Recite", today: "Today's tasks", guide: "Tajweed guide", goto: "Go to", hifzPos: "My memorization spot", rvPos: "My review spot", lastRead: "Last read", go: "Go", pageNo: "Page number", rep: "Repetitions", repAdd: "+1 rep", repHint: "Repeat the page 9 times to memorize", repDone: "9 repetitions done", ayah: "Verse", robotDef: "Auto Reciter", micHintF: "Tap the mic and recite from memory",  showAll: "Show all", hideAll: "Hide all", nextAya: "Next verse", revealPage: "Reveal", okBtn: "No mistakes", badBtn: "Mistakes", lastTas: "Last recital", tasOk: "No mistakes", tasBad: "With mistakes", mic: "Start", micStop: "Stop", from: "Start from", anyPos: "Read from anywhere on the page and I will follow you from where you start…", micHint: "Tap the mic and recite from memory", listening: "Listening… ", words: "words", errs: "Mistakes", stopped: "Stopped", doneOk: "Well done! Page completed with no mistakes ✓", doneErr: "Page completed. Mistakes: %n", noSR: "Your browser does not support speech recognition. Try Chrome, or use manual recital.", micDenied: "Microphone access was denied. Enable it in browser settings.", srErr: "Speech recognition failed. Check your connection.", prepText: "Preparing text…", textFail: "Could not load the Quran text needed for auto recital.", finStudy: "I finished memorizing", finReview: "I finished reviewing", finTasmee: "I finished reciting", wPart: "How much did I read?", wRead: "Read", wAuto: "With Auto Reciter", wTitle: "Today's portion", wFin: "I finished my portion", wUndo: "Undo", wDone: "Today's portion recorded", wLast: "You reached the end of your portion — tap “I finished my portion”", wHint: "Read aloud and I will follow you word by word", wGo: "Go to my portion", wPg: "Page", wOf: "of", wMap: "Harvest map", wMore: "Keep reading", wSec: "Seasonal portion", finUndo: "Undo", yourSec: "your current section", optional: "optional", recorded: "Recorded", dayDone: "and you finished your whole day 🎉", noPlan: "You have not set your memorization spot yet, so there are no tasks today.", taskRead: "Read", taskReview: "Review", taskTasmee: "Recite", taskAuto: "Auto", kahfSet: "Friday reminder for Surat Al-Kahf", kahfT: "Blessed Friday", kahfH: "The Prophet ﷺ said: whoever reads Surat Al-Kahf on Friday, a light will shine for him between the two Fridays.", kahfSrc: "Narrated by Al-Hakim and Al-Bayhaqi", kahfGo: "Read it now", kahfLater: "Later" }
   };
   var T = EN ? TX.en : TX.ar;
 
@@ -163,35 +163,154 @@
     return E;
   }
 
-  /* المحرّك: يستقبل كلمات مسموعة ويقدّم مؤشّر الكلمة المتوقَّعة.
-     feed(T, from, fin) يعالج T[from..] ويعيد {used: كم رمزًا استُهلك، ev: [{i, ok}]}.
-     النتائج المؤقتة (fin=false) لا تُحاسَب على خطأ: يتوقف المحرّك عند أول كلمة غير محسومة وتُعاد دراستها مع النتيجة النهائية. */
-  function Engine(E, o) { o = o || {}; this.E = E; this.p = o.start || 0; this.err = 0; this.tol = o.tol || .75; this.done = this.p >= E.length; }
-  Engine.prototype.feed = function (T, from, fin) {
-    var E = this.E, ev = [], j = from, tol = this.tol, e, t, nx, nn, tl, conf;
-    while (j < T.length && this.p < E.length) {
-      e = E[this.p]; t = T[j]; tl = e.fz ? tol - .12 : tol; nx = E[this.p + 1]; nn = E[this.p + 2];
-      if (e.af && e.a === 1 && T.length - j >= 4 && T.slice(j, j + 4).join(" ") === BSMN) { j += 4; continue; }          /* بسملة قبل أول آية */
-      if (!e.n) { ev.push({ i: this.p, ok: true }); this.p++; continue; }                                                  /* لا نص لهذه الكلمة: تمرّ */
-      if (e.mq) { ev.push({ i: this.p, ok: true }); this.p++; j++; while (j < T.length && LETTER[T[j]]) j++; continue; }  /* الحروف المقطّعة */
-      if (wsim(e.n, t) >= tl) { ev.push({ i: this.p, ok: true }); this.p++; j++; continue; }
-      if (T[j + 1] && (t + T[j + 1]).length >= 6 && wsim(e.n, t + T[j + 1]) >= .85) { ev.push({ i: this.p, ok: true }); this.p++; j += 2; continue; }   /* كلمة فصلها التعرّف */
-      if (nx && nx.n && (e.n + nx.n).length >= 6 && wsim(e.n + nx.n, t) >= .88) { ev.push({ i: this.p, ok: true }, { i: this.p + 1, ok: true }); this.p += 2; j++; continue; }   /* كلمتان دمجهما التعرّف */
-      if (nx && nx.n && wsim(nx.n, t) >= tol) {                                                                             /* تخطّى كلمة */
-        conf = fin || !nn || !nn.n || (T[j + 1] && wsim(nn.n, T[j + 1]) >= tol);
-        if (!conf) break;
-        ev.push({ i: this.p, ok: false }, { i: this.p + 1, ok: true }); this.err++; this.p += 2; j++; continue;
+  /* ===== المحرّك: يستقبل كلمات مسموعة ويقدّم مؤشّر الكلمة المتوقَّعة =====
+     feed(T, from, fin) يعالج T[from..] ويعيد {used: كم رمزًا استُهلك، ev: [{i, ok, fix}]}.
+     النتائج المؤقتة (fin=false) لا تُحاسَب على خطأ إلا بعد أن تتأكد الكلمات التي تليها، وتُعاد دراسة الباقي مع النتيجة النهائية.
+
+     المبدأ: لا نقارن كلمة بكلمة بالتتابع (فتضيع الكلمات حين يدمج التعرّف كلمتين أو يُسقط كلمة قصيرة)،
+     بل نحاذي الكلمات المسموعة القريبة بالمتوقَّعة بالبرمجة الديناميكية، فنختار أقل تفسير كلفة:
+       M  تطابق            W  تطابق ضعيف (يُقبل إن تلته كلمة صحيحة)     S  كلمة مغايرة = خطأ
+       D  كلمة متوقعة لم تُسمع: القصيرة (من، في، لا، ما …) يُسقطها التعرّف في السرعة فلا خطأ، والطويلة = خطأ
+       I  كلمة مسموعة زائدة: القصيرة ضجيج، والطويلة بين كلمتين صحيحتين = زيادة من القارئ فتُعدّ خطأً
+       G  كلمتان أو ثلاث دمجها التعرّف في واحدة      P  كلمة فصلها التعرّف إلى جزأين أو ثلاثة
+     وإن أعاد القارئ من موضع أقدم (من أول الآية أو من كلمة سابقة) رجع المؤشّر إليه، وزال خطأ كل كلمة يعيدها صحيحة. */
+  /* أصوات يخلط فيها التعرّف كثيرًا (ظ/ض، ذ/ز، ث/س، ص/س، ط/ت): تُعدّ متطابقة. لا نضمّ ق/ك ولا ح/ه كي لا نقبل كلمة قرآنية أخرى (قل/كل) */
+  var CONF = { "ظ": "ض", "ذ": "ز", "ث": "س", "ص": "س", "ط": "ت" };
+  function phon(s) { return s.replace(/[ظذثصط]/g, function (c) { return CONF[c]; }); }
+  function wsimP(a, b) { var s = wsim(a, b); return s >= 1 ? s : Math.max(s, wsim(phon(a), phon(b))); }
+  /* دمج كلمات: تطابق تام إن قصر المجموع، وتشابه عالٍ إن طال */
+  function mgOk(c, t) { if (c === t) return c.length >= 3; return Math.max(c.length, t.length) >= 6 && wsimP(c, t) >= .86; }
+  function shortE(e) { return !!e && !e.mq && !!e.n && e.n.length <= 2; }
+
+  function Engine(E, o) { o = o || {}; this.E = E; this.p = o.start || 0; this.hi = this.p; this.err = 0; this.bad = {}; this.tol = o.tol || .75; this.done = this.p >= E.length; this.ng = 0; }
+  /* 2 = تطابق، 1 = قريب (يُقبل إن أكّدته الكلمة التي تليه)، 0 = مغايرة */
+  Engine.prototype.str = function (e, t) {
+    var s, tol = this.tol;
+    if (!e || !t) return 0;
+    if (!e.n) return 2;
+    s = wsimP(e.n, t);
+    if (s >= (e.fz ? tol - .12 : tol)) return 2;
+    if (s >= .6 && e.n.length === 3 && t.length === 3) return 1;   /* كلمة من ثلاثة حروف تغيّر فيها حرف واحد: يُقبل إن تلتها كلمة صحيحة */
+    if (s >= .5 && e.n.length <= 2 && t.length <= 3) return 1;       /* كلمة قصيرة جدًا (من، في، ما …) شوّهها التعرّف في السرعة */
+    return 0;
+  };
+  /* المحاذاة: أقل تفسير كلفة لأول كلمات مسموعة (حتى ٩) مقابل الكلمات المتوقَّعة التالية. يُرجع قائمة عمليات متتابعة */
+  Engine.prototype.plan = function (T, j, lim) {
+    var E = this.E, p = this.p, me = this, tol = this.tol, A = Math.min(T.length - j, 9, lim || 9), B = Math.min(E.length - p, A + 5), INF = 1e9,
+      D = [], K = [], a, b, c, s, t, e, ic, pe, ne, h2, h3, bb, bc, ops = [], k, y;
+    for (a = 0; a <= A; a++) { D[a] = []; K[a] = []; for (b = 0; b <= B; b++) { D[a][b] = INF; K[a][b] = null; } }
+    D[0][0] = 0;
+    function rl(a2, b2, c2, a1, b1, kind, x) { if (c2 < D[a2][b2] - 1e-9) { D[a2][b2] = c2; K[a2][b2] = { a: a1, b: b1, k: kind, x: x }; } }
+    for (a = 0; a <= A; a++) for (b = 0; b <= B; b++) {
+      c = D[a][b]; if (c >= INF) continue;
+      t = a < A ? T[j + a] : ""; e = b < B ? E[p + b] : null;
+      if (e && t) {
+        s = me.str(e, t);
+        if (s === 2) rl(a + 1, b + 1, c, a, b, "M");
+        else { if (s === 1) rl(a + 1, b + 1, c + .35, a, b, "W"); rl(a + 1, b + 1, c + 1, a, b, "S"); }
+        if (b + 1 < B && E[p + b + 1].n && e.n && mgOk(e.n + E[p + b + 1].n, t)) rl(a + 1, b + 2, c + .1, a, b, "G");
+        if (b + 2 < B && E[p + b + 1].n && E[p + b + 2].n && e.n && mgOk(e.n + E[p + b + 1].n + E[p + b + 2].n, t)) rl(a + 1, b + 3, c + .15, a, b, "G");
+        if (e.n && a + 1 < A) { h2 = t + T[j + a + 1]; if (mgOk(h2, e.n)) rl(a + 2, b + 1, c + .1, a, b, "P"); if (a + 2 < A) { h3 = h2 + T[j + a + 2]; if (mgOk(h3, e.n)) rl(a + 3, b + 1, c + .15, a, b, "P"); } }
       }
-      if (T[j + 1] && wsim(e.n, T[j + 1]) >= tl) { j++; continue; }                                                         /* كلمة زائدة من التعرّف */
-      if (!fin) break;
-      ev.push({ i: this.p, ok: false }); this.err++; this.p++; j++;                                                         /* خطأ: كلمة مغايرة */
+      if (e) rl(a, b + 1, c + (shortE(e) ? .25 : 1), a, b, "D");
+      if (t) {
+        pe = b > 0 ? E[p + b - 1] : (p > 0 ? E[p - 1] : null); ne = e;
+        ic = 0;
+        for (y = 1; y <= 3; y++) if (b + y < B && E[p + b + y].n && me.str(E[p + b + y], t) === 2 && !(ne && me.str(ne, t) === 2)) { ic = 1.5; break; }   /* هي كلمة تالية تخطّى القارئ ما قبلها: لا تُعدّ زيادة */
+        if (!ic) {
+          if (t.length <= 2 || LETTER[t]) ic = .12;                                                                  /* ضجيج قصير */
+          else if ((pe && pe.n && wsimP(pe.n, t) >= tol) || (ne && ne.n && wsimP(ne.n, t) >= tol)) ic = .1;         /* تكرار كلمة (تردّد) */
+          else ic = .8;                                                                                               /* كلمة زائدة */
+        }
+        rl(a + 1, b, c + ic, a, b, "I", ic);
+      }
     }
-    if (this.p >= E.length) this.done = true;
+    bb = 0; bc = INF; for (b = 0; b <= B; b++) if (D[A][b] < bc - 1e-9) { bc = D[A][b]; bb = b; }
+    a = A; b = bb;
+    while (a > 0 || b > 0) { k = K[a][b]; if (!k) break; ops.unshift({ k: k.k, a: k.a, b: k.b, na: a - k.a, nb: b - k.b, ic: k.x }); a = k.a; b = k.b; }
+    return ops;
+  };
+  /* إعادة قراءة: إن تطابقت الكلمات المسموعة تطابقًا قويًا مع موضع أقدم (أو بعيد جدًا للأمام) انتقل المؤشّر إليه. يُرجع الموضع أو -1 */
+  Engine.prototype.restart = function (T, j, pe, mb) {
+    var E = this.E, p = Math.min(pe == null ? this.p : pe, E.length), me = this, best = -1, bm = 0, q, m, l, r0 = 0, st;
+    function ok(e, t) { return !!e && !!e.n && me.str(e, t) === 2; }
+    if (j >= T.length) return -1;
+    while (r0 < 3 && p + r0 < E.length && j + r0 < T.length && ok(E[p + r0], T[j + r0])) r0++;
+    for (q = 0; q < E.length; q++) {
+      if (q === p) continue;
+      if (mb && q > p - mb) continue;                       /* فحص داخل النافذة: لا نعدّ إعادةً إلا ما يرجع للوراء ٣ كلمات فأكثر */
+      if (q > p && q < p + 14) continue;                    /* للأمام وقريب: كلمات تخطّاها القارئ، تتولاها المحاذاة */
+      m = 0; l = 0;
+      while (m < 5 && q + m < E.length && j + m < T.length && ok(E[q + m], T[j + m])) { l += T[j + m].length; m++; }
+      if (m <= r0) continue;
+      st = q > p ? (m >= 4 && l >= 10) : ((m >= 3 && l >= 6) || (m >= 2 && l >= 8) || (m >= 2 && l >= 4 && E[q].af));   /* أول الآية يكفيه كلمتان */
+      if (!st) continue;
+      if (m > bm || (m === bm && Math.abs(q - p) < Math.abs(best - p))) { best = q; bm = m; }
+    }
+    return best;
+  };
+  /* كل كلمة تُحاسَب وحدها: الخطأ يخصّ الكلمة المخطوءة فقط، وتصحيحها بإعادة قراءتها يزيل خطأها وحده.
+     ev: [{i, ok}] وfix = true إن كانت كلمة مخطوءة أعادها القارئ صحيحة */
+  Engine.prototype.feed = function (T, from, fin) {
+    var E = this.E, ev = [], j = from, me = this, guard = 0, ops, o, k, x, q, e, p0, j0, stop, first, h, hs, lim, err;
+    function good(i) { me.ng++; if (me.bad[i]) { delete me.bad[i]; me.err--; ev.push({ i: i, ok: true, fix: true }); } else ev.push({ i: i, ok: true }); }
+    function wrong(i) { if (!me.bad[i]) { me.bad[i] = 1; me.err++; ev.push({ i: i, ok: false }); } }
+    function miss(i) { if (me.p < me.hi && !me.bad[i]) good(i); else wrong(i); }   /* أثناء إعادة القراءة لا تُعاقَب كلمة سبق أن قُرئت صحيحة */
+    function mv(n) { me.p += n; if (me.p > me.hi) me.hi = me.p; }
+    function isG(op) { return !!op && (op.k === "M" || op.k === "G" || op.k === "P"); }
+    function noise(op) { return op.k === "I" && op.ic <= .12; }
+    function conf(i) {   /* كم كلمة صحيحة متتالية تلي العملية i (تأكيد للحكم) */
+      var c = 0, y;
+      for (y = i + 1; y < ops.length; y++) { if (isG(ops[y]) || ops[y].k === "W") c++; else if (noise(ops[y])) continue; else break; }
+      return c;
+    }
+    while (j < T.length && guard++ < 300) {
+      if (this.p >= E.length) { q = this.restart(T, j); if (q < 0) break; this.p = q; continue; }   /* بلغ الآخر: يبقى مستعدًّا لإعادة القراءة */
+      e = E[this.p];
+      if (e.af && e.a === 1 && T.length - j >= 4 && T.slice(j, j + 4).join(" ") === BSMN) { j += 4; continue; }          /* بسملة قبل أول آية */
+      if (!e.n) { good(this.p); mv(1); continue; }                                                                       /* لا نص لهذه الكلمة: تمرّ */
+      if (e.mq) { good(this.p); mv(1); j++; while (j < T.length && LETTER[T[j]]) j++; continue; }                        /* الحروف المقطّعة */
+      p0 = this.p; j0 = j;
+      /* إن بدأ القارئ إعادة قراءة لاحقًا في هذه النافذة فلا نحاذي كلماتها مع الموضع الحالي (يفسد الحكم): نحاذي ما قبلها فقط */
+      hs = -1; lim = Math.min(T.length - j, 9);
+      if (this.p > 0 || this.hi > 0) for (h = j + 1; h < j + lim; h++) { if (this.restart(T, h, this.p + (h - j), 3) >= 0) { hs = h; break; } }
+      ops = this.plan(T, j, hs >= 0 ? hs - j : 0);
+      if (!ops.length) break;
+      /* أول عملية حقيقية ليست تطابقًا: ربما أعاد القارئ من موضع أقدم */
+      first = null; for (k = 0; k < ops.length; k++) if (!noise(ops[k])) { first = ops[k]; break; }
+      if (first && !isG(first) && (this.p > 0 || this.hi > 0)) {
+        q = this.restart(T, j);
+        if (q >= 0) { this.p = q; if (q > this.hi) this.hi = q; continue; }
+      }
+      stop = false; err = false;
+      for (k = 0; k < ops.length && !stop && !err && this.p < E.length; k++) {
+        o = ops[k];
+        if (o.k === "M" || o.k === "G") { for (x = 0; x < o.nb; x++) good(this.p + x); mv(o.nb); j += o.na; }
+        else if (o.k === "P") { good(this.p); mv(1); j += o.na; }
+        else if (o.k === "W" && (conf(k) >= 1 || (fin && k === ops.length - 1))) { good(this.p); mv(1); j++; }   /* تشبه المتوقعة وتليها كلمة صحيحة */
+        else if (o.k === "D" && shortE(E[this.p])) {                                                              /* كلمة قصيرة أسقطها التعرّف: لا خطأ */
+          if (fin || conf(k) >= 1) { good(this.p); mv(1); } else stop = true;
+        }
+        else if (o.k === "D" || o.k === "S" || o.k === "W") {                                                      /* كلمة متوقعة لم تُنطق، أو نُطقت مغايرة */
+          if (fin || conf(k) >= 2) { miss(this.p); mv(1); if (o.k !== "D") j++; err = true; } else stop = true;
+        }
+        else if (o.k === "I") {
+          if (o.ic <= .12 || o.ic === .1) { if (fin || conf(k) >= 1) j++; else stop = true; }                      /* ضجيج أو تردّد: يُتجاوز بصمت */
+          else if (fin || conf(k) >= 2) {                                                                          /* كلمة زائدة بين كلمتين صحيحتين: خطأ على الكلمة التي قبلها */
+            if (this.ng > 0 && this.p > 0 && (k > 0 ? isG(ops[k - 1]) : true) && isG(ops[k + 1])) { x = this.p - 1; if (!this.bad[x] && E[x].n) { this.bad[x] = 1; this.err++; ev.push({ i: x, ok: false }); } }
+            j++; err = true;
+          } else stop = true;
+        }
+        else stop = true;
+      }
+      if (this.p === p0 && j === j0) break;
+    }
+    this.done = this.p >= E.length;
     return { used: j - from, ev: ev };
   };
 
-  if (!NODE) G.MushafiCore = { Engine: Engine, wsim: wsim, tokenize: tokenize, norm: norm };   /* المحرّك نفسه يستعمله «اختباري» فيتساوى الإصغاء في الاثنين */
-  if (NODE) { module.exports = { Engine: Engine, buildE: buildE, wsim: wsim, tokenize: tokenize, norm: norm, makeIndex: makeIndex, pageOfAyah: pageOfAyah, surahOfPage: surahOfPage, surahName: surahName, pageHTML: pageHTML, rowsOf: rowsOf, buildSearch: buildSearch, search: search, hitTokens: hitTokens, juzOf: juzOf, juzStart: juzStart }; return; }
+  if (!NODE) G.MushafiCore = { Engine: Engine, wsim: wsim, wsimP: wsimP, tokenize: tokenize, norm: norm };   /* المحرّك نفسه يستعمله «اختباري» فيتساوى الإصغاء في الاثنين */
+  if (NODE) { module.exports = { Engine: Engine, buildE: buildE, wsim: wsim, wsimP: wsimP, tokenize: tokenize, norm: norm, makeIndex: makeIndex, pageOfAyah: pageOfAyah, surahOfPage: surahOfPage, surahName: surahName, pageHTML: pageHTML, rowsOf: rowsOf, buildSearch: buildSearch, search: search, hitTokens: hitTokens, juzOf: juzOf, juzStart: juzStart }; return; }
 
   /* ===== 2) الواجهة ===== */
   var D = document, QV = G.QV4;
@@ -287,6 +406,9 @@
     ".mq-rt mark{background:var(--mq-hl);color:inherit;border-radius:4px;padding:0 2px}",
     ".mq-msg{padding:24px 16px;text-align:center;opacity:.85;line-height:1.8}",
     ".mq-more{display:block;margin:6px auto 0;padding:10px 18px!important;border:1px solid var(--mq-line)!important}",
+    ".mq-wn{display:block;font-style:normal;font-size:11.5px;color:#1e8a3c;white-space:normal;line-height:1.4}.mq-fin:has(.mq-wn) span{white-space:normal}",
+    ".mq-pu{animation:mqPulse 1.3s ease-in-out infinite}",
+    ".mq-wc{position:absolute;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}.mq-wcb{background:var(--card,#fff);color:var(--ink,#0b1a33);border-radius:20px;padding:18px 16px;max-width:340px;width:100%;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35)}.mq-wcb svg{display:block;margin:0 auto 6px}.mq-wcb b{display:block;font-size:16px;line-height:1.7;margin-bottom:12px}.mq-wcr{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}",
     ".mq-note{margin:0 0 12px;font-size:12.5px;line-height:1.7;color:var(--mut);opacity:.9}",
     ".mq-kh{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translate(-50%,-150%);width:min(480px,calc(100% - 20px));box-sizing:border-box;z-index:210;background:var(--card);color:var(--ink);border:2px solid var(--acc);border-radius:18px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.22,1.25,.36,1),opacity .3s;opacity:0;font-family:Cairo,Tahoma,sans-serif}",
     ".mq-kh.on{transform:translate(-50%,0);opacity:1}.mq-kh b{display:block;font-size:15px;margin-bottom:2px}",
@@ -334,6 +456,14 @@
     ".mq-ps{flex-basis:100%;display:flex;justify-content:center;margin-top:2px}.mq .mq-pos{padding:5px 12px;font-size:12.5px}.mq .mq-pos svg{width:16px;height:16px}",
     ".mq-tk{border:1px solid var(--mq-line);border-radius:14px;padding:10px 12px;margin:0 0 10px}.mq-tk.done{opacity:.7}.mq-tkh small{display:block;opacity:.75;font-size:12.5px;line-height:1.6}.mq-tkb{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mq-tkb .mq-b{flex:1;justify-content:center}",
     "body.mq-open .tjg{z-index:130}",
+    /* تقريب المصحف: قرصة بإصبعين، أو نقرتان، أو Ctrl+عجلة؛ ويُتنقَّل داخل الصفحة المقرَّبة بالسحب */
+    ".mq-bd.zm{overflow:auto;align-items:flex-start;justify-content:flex-start;-webkit-overflow-scrolling:touch}" +
+    ".mq-bd.zm .mq-pg{margin:auto}" +
+    ".mq.zoomed .mq-st{touch-action:pan-x pan-y}" +
+    ".mq-zc{position:absolute;z-index:4;left:10px;top:calc(env(safe-area-inset-top,0px) + var(--mq-th,0px) + 34px);display:none;align-items:center;gap:2px;background:var(--mq-bar);border:1px solid var(--mq-line);border-radius:99px;padding:2px;box-shadow:0 4px 14px rgba(0,0,0,.22);direction:ltr}" +
+    ".mq.zoomed .mq-zc{display:flex}.mq-zc button{width:36px;height:36px;font-size:21px;line-height:1;border-radius:99px;display:inline-flex;align-items:center;justify-content:center}.mq-zc button.v{width:auto;min-width:50px;padding:0 6px;font-size:13px;font-weight:700}" +
+    /* الهاتف في العرض أثناء الحفظ والمراجعة والتسميع: نص كبير بعرض الشاشة والأشرطة فوقه دون أن تزيحه */
+    "@media(orientation:landscape) and (max-height:520px){.mq.tr .mq-meta{display:none}.mq.tr.bars .mq-st{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.mq.tr .mq-bd{padding:0 4px}}" +
     "@media(prefers-reduced-motion:reduce){.mq-mic.rec,.mq.hid .mq-pg .qw,.mq.ast .mq-pg .qw.on,.mq.hid .mq-pg .qw.nx::before{animation:none!important}}",
     "@media(prefers-reduced-motion:reduce){.mq-kh{transition:none}}"
   ].join("\n");
@@ -356,6 +486,8 @@
 
   var ov, stage, bodyEl, pageEl, tTitle, tSub, mJuz, mSur, mNum, selS, selJ, shEl, seaEl, seaIn, seaCnt, seaLst, palEl;
   var on = false, cur = 1, req = 0, hlKey = null, wl = null, built = false, closing = false;
+  var ZM = { z: 1, max: 4 };   /* تقريب المصحف باللمس: 1 = الحجم الأصلي */
+  var FL = { hold: 0, raf: 0 };   /* متابعة القراءة: hold = إيقاف مؤقت حين يمرّر المستخدم بيده */
 
   function css() { var s = el("style"); s.id = "mqCss"; s.textContent = CSS; D.head.appendChild(s); }
 
@@ -379,6 +511,7 @@
       '<div class="mq-r1"><button type="button" class="mq-ic" id="mqPv" aria-label="' + T.prev + '">' + ICON.prev + '</button>' +
       '<select id="mqSs" aria-label="' + T.surah + '"></select><select id="mqSj" aria-label="' + T.juzSel + '"></select>' +
       '<button type="button" class="mq-ic" id="mqNx" aria-label="' + T.next + '">' + ICON.next + '</button></div></div>';
+    h += '<div class="mq-zc" id="mqZc"><button type="button" data-z="out" aria-label="' + T.zout + '">\u2212</button><button type="button" class="v" data-z="reset" id="mqZv" aria-label="' + T.zreset + '">1\u00D7</button><button type="button" data-z="in" aria-label="' + T.zin + '">+</button></div>';
     h += '<div class="mq-sh" id="mqSh" role="dialog" aria-label="' + T.sTitle + '"></div><div class="mq-sh" id="mqSh2" role="dialog" aria-label="' + T.today + '"></div><div class="mq-sh" id="mqSh3" role="dialog" aria-label="' + T.goto + '"></div>';
     h += '<div class="mq-sea" id="mqSea"><div class="mq-sh0"><button type="button" class="mq-ic" id="mqSx" aria-label="' + T.close + '">' + ICON.x + '</button>' +
       '<input type="search" id="mqSi" dir="rtl" placeholder="' + T.ph + '" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"></div>' +
@@ -388,7 +521,7 @@
     stage = g("mqSt"); bodyEl = g("mqBd"); pageEl = g("mqPg"); tTitle = g("mqTt"); tSub = g("mqTs"); mJuz = g("mqJuz"); mSur = g("mqSurH"); mNum = g("mqNum");
     selS = g("mqSs"); selJ = g("mqSj"); shEl = g("mqSh"); seaEl = g("mqSea"); seaIn = g("mqSi"); seaCnt = g("mqCn"); seaLst = g("mqLs");
     palEl = el("style"); palEl.id = "mqPal"; D.head.appendChild(palEl);
-    topEl = g("mqTop"); botEl = g("mqBot"); modeEl = g("mqMd"); actEl = g("mqAc"); finEl = g("mqFn"); rbEl = g("mqRb"); try { G.MRobot && G.MRobot.css && G.MRobot.css(); } catch (e) {} sh2 = g("mqSh2"); sh3 = g("mqSh3");
+    topEl = g("mqTop"); botEl = g("mqBot"); modeEl = g("mqMd"); MODES4 = modeEl.innerHTML; actEl = g("mqAc"); finEl = g("mqFn"); rbEl = g("mqRb"); try { G.MRobot && G.MRobot.css && G.MRobot.css(); } catch (e) {} sh2 = g("mqSh2"); sh3 = g("mqSh3");
 
     var i, o;
     for (i = 1; i <= 114; i++) { o = el("option", "", num(i) + ". " + surahName(QV, i)); o.value = i; selS.appendChild(o); }
@@ -504,6 +637,7 @@
     pageEl.style.cssText = ""; pageEl.classList.remove("ld");
     pageEl.style.setProperty("--qf", "QPC" + pg);
     pageEl.innerHTML = pageHTML(QV, idx(), pg);
+    if (render.last !== pg) { render.last = pg; bodyEl.scrollTop = 0; bodyEl.scrollLeft = 0; }   /* صفحة جديدة: نبدأ من أولها */
     fit(); hlApply(); trRender();
     try { if (D.fonts) { D.fonts.load("40px QPC" + pg, "\uFB50").then(fit, function () {}); D.fonts.ready.then(fit); } } catch (e) {}
     setTimeout(fit, 150); setTimeout(fit, 700);
@@ -512,7 +646,8 @@
   function fit() {
     if (!on || !pageEl.firstChild || !pageEl.querySelector(".mq-l")) return;
     var pf = pref(), sc = pf.s === "md" ? .86 : (pf.s === "sm" ? .72 : 1), lf = pf.l === "tight" ? .87 : (pf.l === "loose" ? 1.18 : 1);
-    var W = (bodyEl.clientWidth - 16) * sc, H = bodyEl.clientHeight - 6;
+    var z = ZM.z, trk = ov.classList.contains("tr"), scrollL = S.m === "scroll" || z > 1 || (trk && landShort());   /* في العرض أثناء التسميع: تخطيط بعرض الشاشة يُمرَّر معه */
+    var W = (bodyEl.clientWidth - 16) * sc * z, H = bodyEl.clientHeight - 6;
     if (W <= 0 || H <= 0) return;
     var rows = rowsOf(QV, cur).length, mx = 0;
     pageEl.style.width = W + "px"; pageEl.style.fontSize = "40px"; pageEl.style.height = "auto"; pageEl.style.gridTemplateRows = "";
@@ -523,21 +658,63 @@
     if (!mx) return;
     var fsW = 40 * W / mx, fs, rowH;
     var need = false;
-    if (S.m === "full") {
+    if (!scrollL) {
       fs = Math.min(fsW, (H / rows) / 1.62, 70);
       if (lf > 1 && cur > 2) { rowH = fs * 2.15 * lf; need = rowH * rows > H + 1; }   /* التباعد الواسع يتجاوز الشاشة فتصير الصفحة قابلة للتمرير */
       else rowH = Math.min(H / rows, fs * 2.15 * Math.min(lf, 1));
-    } else { fs = Math.min(fsW, 70); rowH = fs * 1.95 * lf; }
-    bodyEl.classList.toggle("sc", S.m === "scroll" || need);
+    } else { fs = Math.min(fsW, (trk && landShort() && z === 1 ? 54 : 70) * z); rowH = fs * 1.95 * lf; }
+    bodyEl.classList.toggle("sc", scrollL || need); bodyEl.classList.toggle("zm", z > 1); ov.classList.toggle("zoomed", z > 1); zoomChip();
     pageEl.style.fontSize = fs.toFixed(2) + "px";
     pageEl.style.width = Math.min(W, mx * fs / 40).toFixed(1) + "px";
     pageEl.style.gridTemplateRows = "repeat(" + rows + "," + rowH.toFixed(1) + "px)";
     pageEl.style.height = (rows * rowH).toFixed(1) + "px";
+    if (AU.active) followSoon();
   }
   function hlClear() { [].forEach.call(pageEl.querySelectorAll(".mq-hlw"), function (w) { w.classList.remove("mq-hlw"); }); }
   function hlApply() {
     hlClear(); if (!hlKey) return;
     [].forEach.call(pageEl.querySelectorAll('[data-a="' + hlKey + '"] .qw, .qw[data-a="' + hlKey + '"]'), function (w) { w.classList.add("mq-hlw"); });
+  }
+
+  /* ===== تقريب المصحف باللمس ===== */
+  function zoomChip() { var v = g("mqZv"); if (v) v.textContent = num(ZM.z.toFixed(1)).replace(".", EN ? "." : "\u066B") + "\u00D7"; }
+  /* z: الحجم الجديد، m: نقطة التقريب على الشاشة (تبقى تحت الإصبع)، r0: مستطيل الصفحة قبل التقريب */
+  function zoomTo(z, m, r0) {
+    if (!on || !pageEl.firstChild) return;
+    z = Math.max(1, Math.min(ZM.max, z)); if (z < 1.06) z = 1; z = Math.round(z * 100) / 100;
+    if (z === ZM.z) return;
+    var br = bodyEl.getBoundingClientRect(), r1;
+    m = m || { x: br.left + br.width / 2, y: br.top + br.height / 2 }; r0 = r0 || pageEl.getBoundingClientRect();
+    var fx = r0.width ? (m.x - r0.left) / r0.width : .5, fy = r0.height ? (m.y - r0.top) / r0.height : .5;
+    ZM.z = z; fit();
+    if (z === 1) { bodyEl.scrollLeft = 0; if (!bodyEl.classList.contains("sc")) bodyEl.scrollTop = 0; }
+    else { r1 = pageEl.getBoundingClientRect(); bodyEl.scrollLeft += (r1.left + fx * r1.width) - m.x; bodyEl.scrollTop += (r1.top + fy * r1.height) - m.y; }
+    zoomChip();
+  }
+
+  /* ===== متابعة القراءة: تنزل الشاشة مع القارئ (الحفظ والمراجعة والتسميع) ===== */
+  function landShort() { try { return !!(G.matchMedia && G.matchMedia("(orientation:landscape) and (max-height:520px)").matches); } catch (e) { return false; } }
+  function followSoon() { if (FL.raf) return; FL.raf = requestAnimationFrame(function () { FL.raf = 0; follow(); }); }
+  function follow() {
+    if (!on || !AU.active || !bodyEl.classList.contains("sc") || Date.now() < FL.hold) return;
+    var t = pageEl.querySelector(".qw.nx"), ons;
+    if (!t) { ons = pageEl.querySelectorAll(".qw.on:not(.x)"); t = ons[ons.length - 1]; }
+    if (!t) return;
+    var br = bodyEl.getBoundingClientRect(), r = t.getBoundingClientRect(), vw = bodyEl.clientWidth, vh = bodyEl.clientHeight, top0 = 0, bot0 = vh;
+    if (landShort() && ov.classList.contains("bars")) {   /* الأشرطة تغطي جزءًا من الشاشة في العرض: نبقي السطر في الجزء الظاهر */
+      top0 = Math.max(0, topEl.getBoundingClientRect().bottom - br.top); bot0 = Math.min(vh, botEl.getBoundingClientRect().top - br.top);
+      if (bot0 - top0 < 70) { top0 = 0; bot0 = vh; }
+    }
+    var rows = pageEl.children.length || 15, rowH = pageEl.offsetHeight / rows,
+      dy = (r.top + r.bottom) / 2 - br.top - (top0 + (bot0 - top0) * 0.4),
+      dx = (r.left + r.right) / 2 - br.left - vw / 2,
+      sy = bodyEl.scrollHeight > vh + 4 && Math.abs(dy) > rowH * 0.75 ? dy : 0,
+      sx = bodyEl.scrollWidth > vw + 4 && Math.abs(dx) > vw * 0.3 ? dx : 0;
+    if (!sx && !sy) return;
+    var ty = Math.max(0, Math.min(bodyEl.scrollHeight - vh, bodyEl.scrollTop + sy)), calm = false;
+    try { calm = !!(G.matchMedia && G.matchMedia("(prefers-reduced-motion:reduce)").matches); } catch (e) {}
+    try { bodyEl.scrollTo({ top: ty, left: bodyEl.scrollLeft + sx, behavior: calm ? "auto" : "smooth" }); }
+    catch (e) { bodyEl.scrollTop = ty; bodyEl.scrollLeft += sx; }
   }
 
   /* ===== التنقل والأشرطة واللوحات ===== */
@@ -551,18 +728,59 @@
   function flip(d) { var n = cur + d; if (n < 1 || n > 604) return; go(n); }
 
   function wire() {
-    var down = null;
-    stage.addEventListener("pointerdown", function (e) { if (e.button > 0) return; down = { x: e.clientX, y: e.clientY }; });
+    var down = null, lastTap = null, pinch = null, wz = 1, wp = null, wraf = 0;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.button > 0) return;
+      if (e.isPrimary === false || pinch) { down = null; return; }   /* إصبع ثانٍ: قرصة تقريب لا نقرة ولا قلب */
+      down = { x: e.clientX, y: e.clientY };
+    });
     stage.addEventListener("pointerup", function (e) {
       if (!down) return; var dx = e.clientX - down.x, dy = e.clientY - down.y; down = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { flip(dx > 0 ? 1 : -1); return; }
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (ZM.z <= 1.02) flip(dx > 0 ? 1 : -1); return; }   /* مقرَّبة: السحب أفقيًا تنقّل داخل الصفحة لا قلب لها */
       if (Math.abs(dx) < 10 && Math.abs(dy) < 10) {
+        var now = Date.now();
+        /* لا تقريب بالنقر المزدوج: التقريب بقرصة الإصبعين فقط (أو أزرار + و − في شريط التقريب) */
         var nn = e.target.closest && e.target.closest(".mq-n");
         if (nn && (M === "review" || M === "tasmee")) { toggleRev(nn.dataset.a); return; }
-        if (panelOpen()) closePanels(); else bars(!ov.classList.contains("bars"));
+        if (panelOpen()) { lastTap = null; closePanels(); }
+        else { var pb = ov.classList.contains("bars"); bars(!pb); }
       }
     });
     stage.addEventListener("pointercancel", function () { down = null; });
+    /* قرصة بإصبعين: نُظهر التقريب فورًا بتحويل بصري، وعند رفع الأصابع نعيد ترتيب الصفحة بالحجم الجديد فيبقى الخط حادًّا */
+    function dist2(t) { return Math.sqrt(Math.pow(t[0].clientX - t[1].clientX, 2) + Math.pow(t[0].clientY - t[1].clientY, 2)); }
+    stage.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 2) return;
+      if (e.cancelable) e.preventDefault();   /* يمنع تمرير المتصفح وتقريبه للصفحة كلها */
+      down = null; var r = pageEl.getBoundingClientRect(), m = { x: (e.touches[0].clientX + e.touches[1].clientX) / 2, y: (e.touches[0].clientY + e.touches[1].clientY) / 2 };
+      pinch = { d: dist2(e.touches), z: ZM.z, zn: ZM.z, m: m, r: r };
+      pageEl.style.transformOrigin = (m.x - r.left) + "px " + (m.y - r.top) + "px";
+    }, { passive: false });
+    stage.addEventListener("touchmove", function (e) {
+      if (!pinch || e.touches.length < 2) return;
+      if (e.cancelable) e.preventDefault();
+      pinch.zn = Math.max(1, Math.min(ZM.max, pinch.z * dist2(e.touches) / pinch.d));
+      pageEl.style.transform = "scale(" + (pinch.zn / pinch.z).toFixed(4) + ")";
+    }, { passive: false });
+    function pinchEnd(e) {
+      if (!pinch || e.touches.length >= 2) return;
+      var p = pinch; pinch = null; down = null;
+      pageEl.style.transform = ""; pageEl.style.transformOrigin = "";
+      zoomTo(p.zn, p.m, p.r);
+    }
+    stage.addEventListener("touchend", pinchEnd); stage.addEventListener("touchcancel", pinchEnd);
+    /* الحاسوب: Ctrl + العجلة (وقرصة لوحة اللمس) */
+    stage.addEventListener("wheel", function (e) {
+      if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault();
+      wz *= Math.exp(-e.deltaY * 0.012); wp = { x: e.clientX, y: e.clientY };
+      if (wraf) return; wraf = requestAnimationFrame(function () { var f = wz; wz = 1; wraf = 0; if (f !== 1) zoomTo(ZM.z * f, { x: wp.x, y: wp.y }); });
+    }, { passive: false });
+    g("mqZc").addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("button"); if (!b) return;
+      zoomTo(b.dataset.z === "in" ? ZM.z * 1.3 : b.dataset.z === "out" ? ZM.z / 1.3 : 1);
+    });
+    /* إن لمس المستخدم الصفحة ليمرّر بنفسه فلا ننازعه المتابعة الآلية لبضع ثوانٍ */
+    ["touchmove", "wheel"].forEach(function (ev) { bodyEl.addEventListener(ev, function () { FL.hold = Date.now() + 3500; }, { passive: true }); });
     g("mqX").addEventListener("click", function () { close(); });
     g("mqPv").addEventListener("click", function () { flip(-1); });
     g("mqNx").addEventListener("click", function () { flip(1); });
@@ -576,6 +794,9 @@
       var t = e.target && e.target.tagName;
       if (e.key === "Escape") { if (D.querySelector(".tjg:not(.hide)")) return; if (panelOpen()) closePanels(); else close(); return; }
       if (t === "INPUT" || t === "SELECT" || t === "TEXTAREA") return;
+      if (e.key === "+" || e.key === "=") { zoomTo(ZM.z * 1.25); return; }
+      if (e.key === "-" || e.key === "_") { zoomTo(ZM.z / 1.25); return; }
+      if (e.key === "0") { zoomTo(1); return; }
       if (e.key === "ArrowLeft") flip(1); else if (e.key === "ArrowRight") flip(-1);
     });
     G.addEventListener("popstate", function () { if (on) close(true); });
@@ -593,7 +814,7 @@
   var RECS = null, loading = false, lastRes = null, shown = 0, sTm = 0;
   function loadText(cb) {
     if (RECS) return cb(true);
-    fetch("data/quran-text.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    (G.MQText ? G.MQText.get() : fetch("data/quran-text.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }))
       .then(function (j) { RECS = buildSearch(j); cb(true); }).catch(function () { cb(false); });
   }
   function openSearch() {
@@ -649,15 +870,17 @@
   }
   function close(fromPop) {
     if (!on) return; on = false; req++; clearTimeout(barTm);
-    ov.classList.remove("on", "bars"); D.body.classList.remove("mq-open"); closePanels(); wake(false);
-    autoStop(true); clearTimeout(AU.tm); AU.resume = false; AU.eng = null; AU.pg = 0; TASK = null; M = "read"; revSet = {};
+    ov.classList.remove("on", "bars", "zoomed"); D.body.classList.remove("mq-open"); closePanels(); wake(false);
+    ZM.z = 1; FL.hold = 0; bodyEl && bodyEl.classList.remove("zm"); pageEl && (pageEl.style.transform = "");
+    autoStop(true); clearTimeout(AU.tm); AU.resume = false; AU.eng = null; AU.pg = 0; TASK = null; WR = null; M = "read"; revSet = {};
+    if (MODES4) modeEl.innerHTML = MODES4;
     ov.classList.remove("tr", "hid", "ast"); modeEl && [].forEach.call(modeEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.m === "read" ? "true" : "false"); });
     if (!fromPop) { try { if (history.state && history.state.mshf) history.back(); } catch (e) {} }
   }
 
   /* ===== المصحف الموحَّد: قراءة | حفظ | مراجعة | تسميع | آلي — في شريط واحد داخل شاشة المصحف ===== */
-  var M = "read", TASK = null, revSet = {}, topEl, botEl, modeEl, actEl, finEl, rbEl, sh2, sh3, textQ = [], textBusy = false;
-  function isRB() { return M !== "read"; }   /* المسمّع الآلي يظهر في الحفظ والمراجعة والتسميع */
+  var M = "read", TASK = null, WR = null, MODES4 = "", revSet = {}, topEl, botEl, modeEl, actEl, finEl, rbEl, sh2, sh3, textQ = [], textBusy = false;
+  function isRB() { return M !== "read" && !(M === "wird" && !(WR && WR.auto)); }   /* المسمّع الآلي يظهر في الحفظ والمراجعة والتسميع */
   function isF() { try { return G.MRobot && G.MRobot.who().g === "f"; } catch (e) { return false; } }
   var AU = { rec: null, active: false, E: null, W: null, eng: null, st: 0, pg: 0, mark: [], cons: {}, ac: null, bt: 0, tokOf: null, msg: "", cls: "", resume: false, tm: 0 };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -692,15 +915,23 @@
   function setMode(m) {
     if (!ov) return;
     autoStop(true); AU.eng = null; AU.pg = 0;
+    if (m !== "wird" && WR) { WR = null; modeEl.innerHTML = MODES4; }
     M = m; revSet = {}; clearTimeout(AU.tm); AU.resume = false;
     var tr = m !== "read";
-    ov.classList.toggle("tr", tr); ov.classList.toggle("hid", m === "review" || m === "tasmee"); ov.classList.toggle("ast", m === "study");
-    [].forEach.call(modeEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false"); });
+    ov.classList.toggle("tr", tr); ov.classList.toggle("hid", m === "review" || m === "tasmee"); ov.classList.toggle("ast", m === "study" || (m === "wird" && !!(WR && WR.auto)));
+    if (m === "wird") wirdBar();
+    else [].forEach.call(modeEl.children, function (b) { b.setAttribute("aria-pressed", b.dataset.m === m ? "true" : "false"); });
     [].forEach.call(pageEl.querySelectorAll(".aya-t.rev,.qw.on,.qw.x"), function (x) { x.classList.remove("rev", "on", "x"); });
     if (tr) bars(true); else bars(true, 2800);
     AU.msg = ""; AU.cls = "";
     trMeta();
-    if (isRB()) autoPrepare();
+    if (isRB()) { autoPrepare(); autoWarm(); }
+  }
+  /* تحضير مسبق عند دخول وضع التسميع، حتى يبدأ الإصغاء فور الضغط: فهرس الكلمات + المحرك المُنزَّل */
+  function autoWarm() {
+    if (G.MTilawa && G.MTilawa.weak && G.MTilawa.weak()) return;   /* جهاز ضعيف: لا تحضير مسبق ثقيل */
+    loadTextQ(function (ok) { if (ok) { try { tokMap(); } catch (e) {} } });
+    try { if (G.MTilawa && G.MTilawa.usable && G.MTilawa.usable()) G.MTilawa.prefetch(); } catch (e) {}
   }
   function trMeta() { if (!built) return; renderAct(); renderFin(); measure(); }
   function measure() {
@@ -736,7 +967,10 @@
     if (M === "read") { actEl.innerHTML = ""; return; }
     var a = A(), pv = '<button type="button" class="mq-ic" data-a="pv" aria-label="' + T.prev + '">' + ICON.prev + "</button>",
       nx = '<button type="button" class="mq-ic" data-a="nx" aria-label="' + T.next + '">' + ICON.next + "</button>", mid = "", foot = "", q;
-    if (M === "study") {
+    if (M === "wird" && WR) {
+      var wi = cur >= WR.lo && cur <= WR.hi;
+      mid = wi ? '<span class="mq-rp">' + T.wPg + " <b>" + num(cur - WR.lo + 1) + "</b> " + T.wOf + " <b>" + num(WR.hi - WR.lo + 1) + "</b></span>" : '<button type="button" class="mq-b p" data-a="wgo">' + T.wGo + "</button>";
+    } else if (M === "study") {
       var r = (a && a.rep && a.rep[cur]) || 0;
       mid = '<span class="mq-rp" title="' + T.repHint + '">' + (r >= 9 ? "✓ " + T.repDone : T.rep + " <b>" + num(r) + "</b> / " + num(9)) + '</span><button type="button" class="mq-b p" data-a="rep">' + T.repAdd + "</button>";
     } else if (M === "review") {
@@ -752,7 +986,7 @@
     actEl.innerHTML = pv + '<div class="mq-mid">' + mid + "</div>" + nx + (pos ? '<div class="mq-ps">' + pos + "</div>" : "") + (foot ? '<div class="mq-as">' + esc(foot) + "</div>" : "");
   }
   /* المسمّع الآلي: الروبوت يظهر في المراجعة والتسميع، ويستمع إليك ويكشف الكلمات الصحيحة ويصفّر للخطأ */
-  function rbHint() { return isF() ? T.micHintF : T.micHint; }
+  function rbHint() { if (M === "wird") return T.wHint; return isF() ? T.micHintF : T.micHint; }
   function renderRb() {
     if (!rbEl) return;
     if (!isRB()) { rbEl.style.display = "none"; rbEl.innerHTML = ""; return; }
@@ -767,6 +1001,7 @@
   /* زر «أنهيت…» لقسم اليوم */
   function renderFin() {
     if (!finEl) return;
+    if (M === "wird" && WR) { renderWirdFin(); return; }
     var a = A(), ts = M === "tasmee", t = (M === "read" || !a) ? null : section(cur, ts ? "tasmee" : M);
     if (!t) { finEl.style.display = "none"; finEl.innerHTML = ""; measure(); return; }
     var dn = (a.log && a.log[todayKey()]) || {}, onv = ts ? !!(dn.ts && dn.ts[t.id]) : !!dn[t.id],
@@ -786,6 +1021,53 @@
     renderFin();
   }
 
+  /* ===== ورد الموسم (رجب وشعبان ورمضان): قراءة حرّة، والمسمّع الآلي اختياري ===== */
+  function wirdBar() {
+    if (!modeEl || !WR) return;
+    modeEl.innerHTML = [["wr0", T.wRead, ICON.read], ["wr1", T.wAuto, ICON.tasmee]].map(function (o) {
+      return '<button type="button" class="mq-md" data-m="' + o[0] + '" aria-pressed="' + ((o[0] === "wr1") === !!WR.auto) + '">' + o[1 + 1] + "<span>" + o[1] + "</span></button>";
+    }).join("");
+  }
+  function wirdAuto(v) { if (!WR || !!WR.auto === v) return; WR.auto = v; setMode("wird"); }
+  function wirdState() { try { return (G.MHarvest && G.MHarvest.today && G.MHarvest.today()) || null; } catch (e) { return null; } }
+  function renderWirdFin() {
+    var st = wirdState(), allSeen = true, p, last;
+    if (!st || (!st.done && st.fin)) { finEl.style.display = "none"; finEl.innerHTML = ""; measure(); return; }
+    if (cur >= WR.lo && cur <= WR.hi) WR.seen[cur] = 1;
+    for (p = WR.lo; p <= WR.hi; p++) if (!WR.seen[p]) { allSeen = false; break; }
+    last = cur === WR.hi || allSeen;
+    finEl.style.display = "flex";
+    finEl.innerHTML = st.done
+      ? "<span>✓ " + T.wDone + '</span><button type="button" class="mq-b" data-a="wundo">' + T.wUndo + "</button>"
+      : "<span><b>" + T.wTitle + "</b> <small>" + T.page + " " + num(WR.lo) + (WR.hi > WR.lo ? "–" + num(WR.hi) : "") + "</small>" + (st.part ? " <small>(" + num(st.part) + "/" + num(st.n) + ")</small>" : "") + (last ? ' <em class="mq-wn">' + T.wLast + "</em>" : "") + '</span><span style="display:flex;flex-direction:column;gap:6px;align-items:stretch"><button type="button" class="mq-b" data-a="wpart">📖 ' + T.wPart + '</button><button type="button" class="mq-b p' + (last ? " mq-pu" : "") + '" data-a="wfin">' + T.wFin + "</button></span>";
+    measure();
+  }
+  function wirdFinish(v) {
+    var r = null;
+    try { r = v ? G.MHarvest.complete() : G.MHarvest.undo(); } catch (e) {}
+    renderFin();
+    if (v && r && r.svg) wirdCheer(r);
+  }
+  function wirdCheer(r) {
+    var o = el("div", "mq-wc"), done;
+    o.setAttribute("role", "status");
+    o.innerHTML = '<div class="mq-wcb">' + r.svg + "<b>" + esc(r.msg) + '</b><div class="mq-wcr"><button type="button" class="mq-b p" data-w="map">' + T.wMap + '</button><button type="button" class="mq-b" data-w="x">' + T.wMore + "</button></div></div>";
+    ov.appendChild(o);
+    done = function () { try { o.remove(); } catch (e) {} };
+    o.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b && e.target !== o) return;
+      done();
+      if (b && b.dataset.w === "map") { close(); try { G.MHarvest.showMap(); } catch (x) {} }
+    });
+    setTimeout(done, 9000);
+  }
+  function openWird(lo, hi, auto) {
+    build(); lo = Math.max(1, Math.min(604, +lo || 1)); hi = Math.max(lo, Math.min(604, +hi || lo));
+    WR = { lo: lo, hi: hi, auto: !!auto, seen: {} }; TASK = { lo: lo, hi: hi };
+    if (on) { go(lo); setMode("wird"); return; }
+    open(lo, { mode: "wird" });
+  }
+
   function onAct(e) {
     var b = e.target.closest("button"); if (!b || !b.dataset.a) return; var a = A(), k = b.dataset.a;
     if (k === "pv") flip(-1); else if (k === "nx") flip(1);
@@ -799,6 +1081,10 @@
     else if (k === "rvpos") { var rp = reviewPage(); if (rp) { TASK = null; go(rp); } }
     else if (k === "fin") finish(true);
     else if (k === "finundo") finish(false);
+    else if (k === "wfin") wirdFinish(true);
+    else if (k === "wundo") wirdFinish(false);
+    else if (k === "wpart") { try { G.MHarvest.partial(cur, function () { renderFin(); }); } catch (e) {} }
+    else if (k === "wgo") { if (WR) go(WR.lo); }
   }
 
   /* ----- نافذتا «مهام اليوم» و«الانتقال» ----- */
@@ -808,6 +1094,8 @@
   }
   function fillTasks() {
     var a = A(), tk = G.TK || [], dn = (a && a.log && a.log[todayKey()]) || {}, h = "<h3>" + T.today + "</h3>";
+    var wd = wirdState();
+    if (wd && !wd.fin) h += '<div class="mq-tk' + (wd.done ? " done" : "") + '"><div class="mq-tkh"><span>' + (wd.done ? "✓ " : "") + "<b>" + T.wSec + "</b></span><small>" + T.page + " " + num(wd.lo) + (wd.hi > wd.lo ? "–" + num(wd.hi) : "") + '</small></div><div class="mq-tkb"><button type="button" class="mq-b" data-wd="' + (wd.rlo || wd.lo) + "," + wd.hi + ',0">' + T.taskRead + '</button><button type="button" class="mq-b" data-wd="' + (wd.rlo || wd.lo) + "," + wd.hi + ',1">' + T.wAuto + "</button></div></div>";
     if (!a || !tk.length) h += '<p class="mq-note">' + T.noPlan + "</p>";
     else tk.forEach(function (t) {
       h += '<div class="mq-tk' + (dn[t.id] ? " done" : "") + '"><div class="mq-tkh"><span>' + (dn[t.id] ? "✓ " : "") + "<b>" + esc(t.t) + "</b></span><small>" + esc(t.s) + '</small></div><div class="mq-tkb">' +
@@ -826,13 +1114,14 @@
 
   function wire2() {
     actEl.addEventListener("click", onAct); finEl.addEventListener("click", onAct); rbEl.addEventListener("click", onAct);
-    modeEl.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.m !== M) setMode(b.dataset.m); });
+    modeEl.addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (b.dataset.m === "wr0" || b.dataset.m === "wr1") { wirdAuto(b.dataset.m === "wr1"); return; } if (b.dataset.m !== M) setMode(b.dataset.m); });
     g("mqTk").addEventListener("click", function () { fillTasks(); showSheet(sh2); });
     g("mqGd").addEventListener("click", function () { if (typeof G.tjgOpen === "function") G.tjgOpen(); });
     g("mqTtl").addEventListener("click", function () { fillGoto(); showSheet(sh3); });
     function sheetNav(e) {
       var b = e.target.closest("button"); if (!b) return;
       if (b.dataset.x) { closePanels(); return; }
+      if (b.dataset.wd) { var w = b.dataset.wd.split(","); closePanels(); openWird(+w[0], +w[1], w[2] === "1"); return; }
       if (b.dataset.tk) { var p = b.dataset.tk.split(","); closePanels(); TASK = { lo: +p[0], hi: +p[1] }; go(+p[0]); setMode(p[2]); return; }
       if (b.dataset.g) { var d = b.dataset.g, pg = d === "h" ? hifzPage() : (d === "l" ? lastPage() : +g("mqGp").value); if (pg >= 1 && pg <= 604) { closePanels(); go(pg); } }
     }
@@ -859,8 +1148,10 @@
   function autoSupported() { return !!(G.SpeechRecognition || G.webkitSpeechRecognition); }
   function autoPrepare(cb, seq) {
     if (AU.eng && AU.pg === cur) { if (cb) cb(); return; }
-    setAs(T.prepText); renderAct();
+    /* لا رسالة «تجهيز» ما دام النص جاهزًا (يُحمَّل مسبقًا)؛ وإن تأخر أكثر من لحظة نُظهرها ثم نُخفيها فور الجاهزية */
+    var pm = 0; if (!RECS) pm = setTimeout(function () { if (!AU.eng && !AU.active) { setAs(T.prepText); renderAct(); } }, 700);
     loadTextQ(function (ok) {
+      clearTimeout(pm);
       if (!on || !isRB()) return;
       if (!ok) { tilClose(); setAs(T.textFail, "bad"); renderAct(); return; }
       if (!pageEl.querySelector(".qw")) return;          /* الصفحة لم تُرسم بعد: يعيد trRender المحاولة */
@@ -874,7 +1165,7 @@
     AU.pg = cur; AU.E = buildE(QV, idx(), cur, tokMap());
     AU.W = [].slice.call(pageEl.querySelectorAll(".qw:not(.mq-n)"));
     n = Math.min(AU.W.length, AU.E.length); AU.E.length = n; AU.W.length = n;
-    AU.st = 0; AU.eng = new Engine(AU.E, { start: 0 }); AU.mark = [];
+    AU.st = 0; AU.eng = new Engine(AU.E, { start: 0, tol: M === "wird" ? .68 : .75 }); AU.mark = [];
     AU.lock = !!seq || n === 0; AU.fresh = false; AU.seq = !!seq;
     paintAuto();
   }
@@ -936,7 +1227,7 @@
   function applyLock(L) {
     var i;
     if (!AU.lock) AU.st = L.p;
-    AU.eng.p = L.p; AU.eng.done = false;
+    AU.eng.p = L.p; AU.eng.hi = L.p; AU.eng.done = false;
     for (i = 0; i < AU.E.length; i++) { if (i < L.p) { if (!AU.mark[i]) AU.mark[i] = 1; } else if (AU.mark[i] === 1) AU.mark[i] = 0; }
     AU.lock = true;
     paintAuto();
@@ -944,6 +1235,20 @@
   function paintAuto() {
     var np = (AU.active && AU.eng && AU.lock && !AU.eng.done) ? AU.eng.p : -1;
     AU.W.forEach(function (w, i) { var m = AU.mark[i]; w.classList.toggle("on", !!m); w.classList.toggle("x", m === 2); w.classList.toggle("nx", i === np); });
+    followSoon(); armAuEnd();
+  }
+  /* سكت القارئ قرب آخر الصفحة (آخر ٦ كلمات): نعدّها منتهية وننتقل للتالية، وما لم يُسمع منها يُعلَّم */
+  function armAuEnd() {
+    clearTimeout(AU.ft);
+    if (!AU.active || !AU.eng || !AU.lock || AU.eng.done || AU.ending || !AU.E) return;
+    var n = AU.E.length, p = AU.eng.p;
+    if (p >= n || p < n - 6) return;
+    AU.ft = setTimeout(function () {
+      if (!AU.active || !AU.eng || AU.eng.p !== p || AU.ending) return;
+      for (var i = p; i < n; i++) if (AU.mark[i] !== 2) { AU.mark[i] = 2; AU.eng.err++; if (AU.eng.bad) AU.eng.bad[i] = 1; }
+      AU.eng.p = n; paintAuto();
+      if (AU.tr) tilEnd(AU.tr, true); else { AU.eng.done = true; clearTimeout(AU.gt); autoDone(); }
+    }, 4000);
   }
   /* رُسمت الصفحة (من تقليب أو تغيير إعداد): أعد ربط الكلمات بالحالة الحالية */
   function autoOnRender() {
@@ -956,7 +1261,7 @@
     if (!AU.eng) return;
     if (!AU.active && !force) return;
     if (AU.active && !AU.lock) { setAs(T.anyPos); return; }
-    var done = Math.max(0, AU.eng.p - AU.st), total = Math.max(1, AU.E.length - AU.st);
+    var done = Math.max(0, Math.max(AU.eng.p, AU.eng.hi || 0) - AU.st), total = Math.max(1, AU.E.length - AU.st);
     setAs((AU.active ? T.listening : rbHint()) + (AU.active ? num(done) + " / " + num(total) + " " + T.words : "") + (AU.eng.err ? " · " + T.errs + " " + num(AU.eng.err) : ""), AU.eng.err ? "warn" : "");
   }
   function beep() {
@@ -978,19 +1283,20 @@
     return AU.E.map(function (e) { var k = X.keys[e.key]; return { s: e.s, a: e.a, o: e.i - X.first[k] }; });
   }
   function tilClose() { if (AU.mic) { try { AU.mic.close(); } catch (e) {} AU.mic = null; } }
-  function tilDrop() { clearTimeout(AU.te); AU.ending = false; if (AU.tr) { var t = AU.tr; AU.tr = null; t.drop(); } }
+  function tilDrop() { clearTimeout(AU.te); clearTimeout(AU.gt); AU.ending = false; if (AU.tr) { var t = AU.tr; AU.tr = null; t.drop(); } }
   function tilFail(e) {
     if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) { autoStop(true); setAs(T.micDenied, "bad"); renderAct(); return; }
     AU.noT = true; autoStop(true); autoStart();   /* تعذّر Tilawa (تنزيل أو جهاز): نكمل بالمحرك القديم */
   }
   function tilStart() {
     var tr, at;
-    AU.useT = true; AU.active = true; AU.ending = false;
+    AU.useT = true; AU.active = true; AU.ending = false; FL.hold = 0;
+    if (landShort()) setTimeout(function () { if (AU.active && on) bars(false); }, 500);   /* في العرض: نُخفي الأشرطة ليتسع السطر؛ لمسة تُظهرها */
     AU.fresh = !(AU.seq && AU.eng.p === 0 && AU.lock);   /* بعد صفحة أتمّها القارئ: البداية من أول كلمة، وإلا فالموضع حر */
     at = (AU.lock && !AU.fresh) ? Math.min(AU.eng.p, AU.E.length - 1) : -1;
     AU.rr = -1;
-    tr = AU.tr = G.MTilawa.track(tilItems(), { pos: function (ix) { tilPos(tr, ix); }, err: function (ix) { tilErr(tr, ix); }, fix: function (ix) { tilFix(tr, ix); }, jump: function (s, a) { jumpTo(tr, s, a); } });
-    if (!G.MTilawa.ready()) setAs(T.prepText); else autoStatus(true);
+    tr = AU.tr = G.MTilawa.track(tilItems(), { lenient: M === "wird", pos: function (ix) { tilPos(tr, ix); }, err: function (ix) { tilErr(tr, ix); }, fix: function (ix) { tilFix(tr, ix); }, jump: function (s, a) { jumpTo(tr, s, a); } });
+    autoStatus(true);   /* الإصغاء يبدأ فورًا (الصوت يُحفظ حتى يجهز المحرك)، فلا رسالة تجهيز */
     renderAct(); paintAuto();
     AU.mic.ready.then(function () { return tr.begin(AU.mic, at); })
       .then(function () { if (AU.tr === tr && AU.active) autoStatus(true); })
@@ -1037,14 +1343,22 @@
   function tilErr(tr, ix) {
     if (AU.tr !== tr || !AU.active || !AU.lock || ix < AU.st || AU.mark[ix] === 2) return;
     if (AU.turnAt && Date.now() - AU.turnAt < 4000 && ix < 2 && AU.eng.p < 3) return;   /* صدى كلام الصفحة السابقة بعد الانتقال */
-    AU.mark[ix] = 2; AU.eng.err++; beep(); rbShake(); paintAuto(); autoStatus(true);
+    AU.mark[ix] = 2; AU.eng.err++; beep(); rbShake();
+    /* لا ننتظر أن يصحّح القارئ: نتجاوز الكلمة المخطوءة فورًا ونتابع ما بعدها (وإن أعادها صحيحة زال خطؤها) */
+    if (AU.eng.p <= ix) { for (var i = AU.eng.p; i < ix; i++) if (!AU.mark[i]) AU.mark[i] = 1; AU.eng.p = ix + 1; }
+    paintAuto(); autoStatus(true);
+    if (AU.eng.p >= AU.E.length) tilEnd(tr);
   }
   /* بلغ القارئ آخر الصفحة: مهلة قصيرة لتأكيد خطأ في آخر الكلمات، ثم نحسم الجلسات ونُنهي */
-  function tilEnd(tr) {
-    if (AU.ending) return; AU.ending = true;
+  function tilEnd(tr, now) {
+    if (AU.ending) return;
+    if (AU.eng.err > 0 && !now) {   /* بقيت أخطاء: نمهل القارئ ليعيد القراءة ويصحّح، فإن زالت أو انتهت المهلة أنهينا */
+      clearTimeout(AU.gt); AU.gt = setTimeout(function () { if (AU.tr === tr && AU.active && AU.eng.p >= AU.E.length) tilEnd(tr, true); }, 700); return;
+    }
+    clearTimeout(AU.gt); AU.ending = true;
     AU.te = setTimeout(function () {
       tr.finish().then(function () { if (AU.tr !== tr || !AU.active) return; AU.ending = false; AU.eng.done = true; autoDone(); });
-    }, 450);
+    }, M === "wird" ? 100 : 300);
   }
   function autoToggle() { if (AU.active) { autoStop(); setAs(T.stopped); renderAct(); } else autoStart(); }
   function autoStart() {
@@ -1078,12 +1392,13 @@
       else if (c === "network") { autoStop(true); setAs(T.srErr, "bad"); renderAct(); }
     };
     r.onend = function () { if (AU.active && AU.rec === r) { AU.cons = {}; setTimeout(function () { if (AU.active && AU.rec === r) { try { r.start(); } catch (x) {} } }, 150); } };
-    AU.rec = r; AU.active = true;
+    AU.rec = r; AU.active = true; FL.hold = 0;
+    if (landShort()) setTimeout(function () { if (AU.active && on) bars(false); }, 500);
     try { r.start(); } catch (e) { AU.active = false; AU.rec = null; setAs(T.srErr, "bad"); renderAct(); return; }
     autoStatus(true); renderAct(); paintAuto();
   }
   function autoStop(silent, keep) {
-    var r = AU.rec; AU.active = false; AU.rec = null;
+    var r = AU.rec; AU.active = false; AU.rec = null; clearTimeout(AU.gt);
     tilDrop(); if (!keep) tilClose();
     if (r) { try { r.onend = null; r.onresult = null; r.onerror = null; r.abort ? r.abort() : r.stop(); } catch (e) {} }
     try { if (AU.W && AU.W.length) paintAuto(); } catch (e) {}
@@ -1110,27 +1425,43 @@
       if (AU.fresh && out.ev.some(function (v) { return v.ok; })) AU.fresh = false;
       out.ev.forEach(function (v) {
         var w = AU.W[v.i]; AU.mark[v.i] = v.ok ? 1 : 2;
-        if (w) { w.classList.add("on"); if (!v.ok) w.classList.add("x"); }
+        if (w) { w.classList.add("on"); w.classList.toggle("x", !v.ok); }   /* الكلمة المصحَّحة (v.fix) تزول علامة خطئها وحدها */
         if (!v.ok) { beep(); rbShake(); }
       });
       paintAuto();
-      if (AU.eng.done) { autoDone(); return; }
+      if (AU.eng.done) {
+        if (AU.eng.err > 0 && T0.length - c - out.used < 3) { clearTimeout(AU.gt); AU.gt = setTimeout(function () { if (AU.active && AU.eng && AU.eng.done) autoDone(); }, 700); }   /* بقيت أخطاء: مهلة ليعيد القارئ ويصحّح */
+        else { clearTimeout(AU.gt); autoDone(); return; }
+      }
     }
     autoStatus(true);
   }
   function autoDone() {
     var a = A(), errs = AU.eng.err, t, nx = 0, msg;
     autoStop(true, true);
-    if (a && M === "tasmee") { a.tas = a.tas || {}; a.tas[cur] = { d: todayKey(), ok: errs ? 0 : 1, a: 1, e: errs }; try { G.save(); } catch (x) {} }
+    if (a && M === "tasmee") {
+      a.tas = a.tas || {}; a.tas[cur] = { d: todayKey(), ok: errs ? 0 : 1, a: 1, e: errs };
+      /* إن أتمّ المسمّع الآلي كل صفحات مهمة اليوم بلا خطأ سُجّل تسميعها تلقائيًا (كما لو ضغط «أنهيت تسميعي») */
+      try {
+        var t0 = section(cur, "tasmee"), pgs = [], q, all = !!t0, kk = todayKey(), dn0;
+        if (t0) { if (t0.pgs) pgs = t0.pgs; else for (q = t0.lo; q <= t0.hi; q++) pgs.push(q); pgs.forEach(function (pp) { var r = a.tas[pp]; if (!r || r.d !== kk || !r.ok) all = false; }); }
+        if (t0 && all) { dn0 = a.log[kk] || (a.log[kk] = {}); dn0.ts = dn0.ts || {}; dn0.ts[t0.id] = 1; }
+      } catch (x) {}
+      try { G.save(); G.render(); } catch (x) {}
+    }
     msg = errs ? T.doneErr.replace("%n", num(errs)) : T.doneOk;
     /* الصفحة التالية: ضمن مهمة اليوم إن وُجدت (وقد لا تكون متتالية)، وإلا الصفحة التي تليها في المصحف. في وضع «الحفظ» لا نقلب، فالحافظ يكرّر الصفحة الواحدة */
-    if (S.t) {   /* «القلب التلقائي» من الإعدادات: ينتقل عند آخر كلمة في كل الأوضاع */
-      t = section(cur, M === "tasmee" ? "tasmee" : "review"); nx = nextInTask(t, cur);
-      if (!nx && cur < 604) nx = cur + 1;
+    if (S.t || (M === "wird" && WR)) {   /* «القلب التلقائي» من الإعدادات، وفي الورد يُقلَّب دائمًا عند إنهاء كل صفحة */
+      if (M === "wird" && WR) nx = (cur >= WR.lo && cur < WR.hi) ? cur + 1 : 0;
+      else {
+        t = section(cur, M === "tasmee" ? "tasmee" : "review"); nx = nextInTask(t, cur);
+        if (!nx && cur < 604) nx = cur + 1;
+      }
     }
+    if (M === "wird" && WR && cur === WR.hi) msg += " · " + T.wLast;
     setAs(nx ? msg + " · " + T.turning : msg, errs ? "warn" : "ok"); renderAct(); renderFin();
     if (!nx) { if (M !== "study") tilClose(); return; }
-    AU.resume = true; AU.turnAt = Date.now(); AU.tm = setTimeout(function () { if (on && isRB() && AU.resume) go(nx); else tilClose(); }, 450);
+    AU.resume = true; AU.turnAt = Date.now(); AU.tm = setTimeout(function () { if (on && isRB() && AU.resume) go(nx); else tilClose(); }, M === "wird" ? 120 : 250);
   }
 
   /* ----- ربط المصحف الموحَّد ببقية التطبيق ----- */
@@ -1242,5 +1573,5 @@
   hookNav(); kahfInit();
   /* عند تغيير «شكل صفحات المصحف» (من الإعدادات أو من هنا) يُعاد رسم الصفحة فورًا */
   D.addEventListener("mpref", function () { if (!built) return; applySet(); if (on) render(cur, true); });
-  G.Mushafi = { open: open, close: close, goto: function (p) { build(); go(p); }, openTask: openTask, mode: function (m) { if (on) setMode(m); } };
+  G.Mushafi = { open: open, close: close, goto: function (p) { build(); go(p); }, openTask: openTask, openWird: openWird, mode: function (m) { if (on) setMode(m); } };
 })(typeof window !== "undefined" ? window : this);

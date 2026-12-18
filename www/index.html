@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
+<script src="device.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -16,7 +17,7 @@
 <meta property="og:image" content="img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>مراجعتي — منظّم مراجعة حفظ القرآن</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;family=Amiri:wght@700&amp;family=Amiri+Quran&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&amp;family=Amiri:wght@700&amp;family=Amiri+Quran&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#f2f5fa;--card:#fff;--ink:#0b1a33;--mut:#5a6b85;--acc:#1d5fd1;--acc2:#e3edff;--ok:#12805c;--line:#d5deec;--warn:#b45309;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -663,14 +664,36 @@ html[data-ml="loose"] .mushaf-text .qline{height:2.3em}
    <p id="tlMsg" class="auth-err" role="status" hidden></p>
    <button type="button" id="tlBtn" class="p" style="width:100%;margin-top:8px">تنزيل المحرك</button>
    <button type="button" id="tlDel" style="width:100%;margin-top:8px" hidden>حذف المحرك من الجهاز</button>
+   <label style="margin-top:12px">وضع الجهاز الضعيف</label><div class="seg" id="tlWk"><button type="button" class="nt" data-v="a">تلقائي</button><button type="button" class="nt" data-v="1">مفعّل</button><button type="button" class="nt" data-v="0">معطّل</button></div>
+   <p class="sub">يخفّف التطبيق: يوقف الحركات والتأثيرات، ويستعمل محرك تسميع خفيفًا مخصصًا للأجهزة الضعيفة. التلقائي يقيس قوة جهازك بنفسه. تكتمل كل التغييرات بعد إعادة فتح التطبيق.</p>
+   <p class="sub" id="devWhy"></p>
+   <div hidden><label style="margin-top:12px">متى يُستعمل المحرك الذكي على الجهاز الضعيف؟</label><div class="seg" id="tlWl"><button type="button" class="nt" data-v="o">عند انقطاع الإنترنت</button><button type="button" class="nt" data-v="1">دائمًا</button></div>
+   <p class="sub">«عند انقطاع الإنترنت» أسرع وأخف (يستعمل تعرّف المتصفح مع الإنترنت)، و«دائمًا» يعمل على جهازك كل مرة وهو أدقّ لكنه أبطأ على الجهاز الضعيف.</p></div>
+   <p class="sub" id="tlOff" hidden></p>
+   <label style="margin-top:12px">حساسية التدقيق</label><div class="seg" id="tlLv"><button type="button" class="nt" data-v="1">متساهل</button><button type="button" class="nt" data-v="2">متوازن</button><button type="button" class="nt" data-v="3">صارم</button></div>
+   <p class="sub">«متساهل» يمهلك وقتًا أطول لتصحّح نفسك قبل أن يُعدّ الخطأ، و«صارم» يعلّمه أسرع.</p>
   </div>
   <div class="stg-sec"><label>اللغة</label><div class="seg" id="stgLang"><button type="button" class="nt" data-l="ar">العربية</button><button type="button" class="nt" data-l="en">English</button></div></div>
+  <div class="stg-sec" id="famSec"><div style="display:flex;gap:8px;align-items:stretch"><button type="button" id="stgFam" class="p" style="flex:1">✦ عائلة مراجعتي</button><button type="button" id="stgTour" style="flex:1">🧭 إعادة الجولة</button></div></div>
   <div class="stg-sec"><div style="display:flex;gap:8px;align-items:stretch"><button type="button" id="stgCBtn" class="p" style="flex:1">تواصل معنا</button><a id="stgIg" class="ig-b" href="https://www.instagram.com/stories/muraj3ti_app/4036038771064646215?utm_source=ig_story_item_share&amp;hvrq=Ym03ZDAyaGR1ZWw5" target="_blank" rel="noopener noreferrer" aria-label="إنستغرام"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="#fff" stroke="none"/></svg></a></div>
    <div id="stgC" class="hide" style="margin-top:12px"><p class="sub">لأي مشكلة أو اقتراح، يسعدنا أن نسمع منكم.</p>
     <select id="stgType"><option value="مشكلة">مشكلة</option><option value="اقتراح">اقتراح</option></select>
     <textarea id="stgMsg" placeholder="اكتب رسالتك هنا" style="margin-top:8px"></textarea>
     <div class="row"><button type="button" id="stgSend" class="p">إرسال</button></div></div></div>
   <p class="stg-foot">تقبّل الله منّا ومنكم</p>
+ </div>
+</div>
+<div id="fam" class="tjg hide" role="dialog" aria-modal="true" aria-labelledby="famT">
+ <div class="tjg-box fam-box">
+  <div class="tjg-top"><h2 id="famT">عائلة مراجعتي</h2><button id="famX" type="button" aria-label="إغلاق">✕ إغلاق</button></div>
+  <img class="fam-hero" src="img/family/family.webp?v=2" alt="عائلة مراجعتي" loading="lazy" decoding="async">
+  <p class="fam-h">تعرّف على أفراد العائلة</p>
+  <div class="fam-car">
+   <figure><img src="img/family/moeen.webp" alt="معين: واجهة التطبيق" loading="lazy" decoding="async"></figure>
+   <figure><img src="img/family/bayan.webp" alt="بيان: واجهة الإناث" loading="lazy" decoding="async"></figure>
+   <figure><img src="img/family/mazen.webp" alt="مازن: منشئ التطبيق" loading="lazy" decoding="async"></figure>
+   <figure><img src="img/family/rabee.webp" alt="ربيع: صاحب الفكرة" loading="lazy" decoding="async"></figure>
+  </div>
  </div>
 </div>
 <div id="auth" class="tjg hide" role="dialog" aria-modal="true" aria-labelledby="authT">
@@ -817,7 +840,7 @@ function render(){
  if(P.rec){T.push({id:"rec",lo:rg(P.rec[0],P.rec[1])[0],hi:rg(P.rec[0],P.rec[1])[1],t:"المراجعة القريبة",s:lbl(P.rec[0],P.rec[1])+" — للوصول إلى 30 تكرارًا",n:P.rec[1]-P.rec[0],pgs:ORD().slice(P.rec[0],P.rec[1])});pn+=P.rec[1]-P.rec[0]}
  var h="",done=0;
  T.forEach(function(x){var ck=dn[x.id];if(ck)done++;
-  h+='<label class="task'+(ck?" done":"")+'" style="margin:0 0 10px;font-weight:400"><input type="checkbox" data-id="'+x.id+'"'+(ck?" checked":"")+'><span><b>'+x.t+'</b>'+(x.n?'<span class="tag">'+AR(x.n)+' صفحة</span>':"")+"<small>"+x.s+"</small></span></label>"+'<div class="row" style="margin:-2px 0 14px"><button data-rd="'+x.lo+','+x.hi+',study">اقرأ</button><button data-rd="'+x.lo+','+x.hi+',review">راجع</button><button data-rd="'+x.lo+','+x.hi+',tasmee">سمّع</button></div>'});
+  h+='<label class="task'+(ck?" done":"")+'" style="margin:0 0 10px;font-weight:400"><input type="checkbox" data-id="'+x.id+'"'+(ck?" checked":"")+'><span><b>'+x.t+'</b>'+(x.n?'<span class="tag">'+AR(x.n)+' صفحة</span>':"")+"<small>"+x.s+"</small></span></label>"+'<div class="row" style="margin:-2px 0 14px"><button data-rd="'+x.lo+','+x.hi+',study">اقرأ</button><button data-rd="'+x.lo+','+x.hi+',review">راجع</button><button data-rd="'+x.lo+','+x.hi+',tasmee"'+(tsd(dn,x.id)?' class="ts-ok" style="border-color:#1e8a3c;color:#1e8a3c;font-weight:800"':'')+'>'+(tsd(dn,x.id)?'✓ تم التسميع':'سمّع')+'</button></div>'});
  $("tasks").innerHTML=h||'<p class="sub">لا توجد مهام. اضبط موضع حفظك.</p>';
  $("timeEst").textContent="الوقت التقريبي: "+AR(Math.round(pn*3))+" دقيقة (بمعدل 3 دقائق للصفحة).";
  var all=T.length>0&&done===T.length;$("allDone").classList.toggle("hide",!all);
@@ -832,6 +855,8 @@ function render(){
  $("wk2").innerHTML=w2;
  $("cycleInfo").textContent="يتحدّث الجدول عند إضافة محفوظ جديد. دورة المراجعة الكاملة: "+AR(P.cyc)+" يومًا.";
 }
+/* هل سُمِّعت هذه المهمة اليوم؟ (تُحفظ في dn.ts عند «أنهيت تسميعي» أو عند إتمام المسمّع الآلي لها) */
+function tsd(dn,id){return !!(dn&&dn.ts&&dn.ts[id])}
 function setTask(id,ck){var k=dkey(new Date()),dn=S.log[k]||{};dn[id]=ck;dn.all=0;
  if(id==="new"&&ck&&!dn.added){S.N=Math.min(604-0,S.N+S.np);dn.added=1}
  if(id==="new"&&!ck&&dn.added){S.N=Math.max(0,S.N-S.np);dn.added=0}
@@ -1478,7 +1503,7 @@ function renderMap(){if(!S)return;
    :d0.all?(g?"ما شاء الله يا بطلة! أنهيتِ حفظك ومراجعتك اليوم، وصارت ✓ في خريطتك 🎉":"ما شاء الله يا بطل! أنهيتَ حفظك ومراجعتك اليوم، وصارت ✓ في خريطتك 🎉")
    :left<tk.length?"ممتاز! تبقّى لك "+AR(left)+" من مهام اليوم حتى تظهر ✓ على اليوم.":(g?"يلا يا بطلة! ابدئي بالحفظ الجديد ثم راجعي.":"يلا يا بطل! ابدأ بالحفظ الجديد ثم راجع.");
  var task=mapOff===0?'<div class="card"><h2>مهام اليوم</h2>'+(tk.map(function(t){var d=d0[t.id],r=t.lo+","+t.hi;
-   return '<div class="task'+(d?" done":"")+'" style="font-weight:400;flex-wrap:wrap"><span style="font-size:22px">'+(d?"✅":"⭕")+'</span><span style="flex:1"><b>'+t.t+'</b><small>'+t.s+'</small></span><span class="row" style="margin:0;width:100%"><button data-rd="'+r+',study">اقرأ</button><button data-rd="'+r+',review">راجع</button><button data-rd="'+r+',tasmee">سمّع</button></span></div>'}).join("")||'<p class="sub">لا توجد مهام. '+GN("اضبط","اضبطي")+' موضع حفظك.</p>')+'<p class="sub">'+GN("اختر","اختاري")+'، وسيفتح المصحف في الصفحة المناسبة، وفيه زر «أنهيت…» يعلّم القسم تلقائيًا.</p></div>':"";
+   return '<div class="task'+(d?" done":"")+'" style="font-weight:400;flex-wrap:wrap"><span style="font-size:22px">'+(d?"✅":"⭕")+'</span><span style="flex:1"><b>'+t.t+'</b><small>'+t.s+'</small></span><span class="row" style="margin:0;width:100%"><button data-rd="'+r+',study">اقرأ</button><button data-rd="'+r+',review">راجع</button><button data-rd="'+r+',tasmee"'+(tsd(d0,t.id)?' class="ts-ok" style="border-color:#1e8a3c;color:#1e8a3c;font-weight:800"':'')+'>'+(tsd(d0,t.id)?'✓ تم التسميع':'سمّع')+'</button></span></div>'}).join("")||'<p class="sub">لا توجد مهام. '+GN("اضبط","اضبطي")+' موضع حفظك.</p>')+'<p class="sub">'+GN("اختر","اختاري")+'، وسيفتح المصحف في الصفحة المناسبة، وفيه زر «أنهيت…» يعلّم القسم تلقائيًا.</p></div>':"";
  var G=GN,ex=[["read","الحفظ الجديد — زر «اقرأ»","تفتح صفحة اليوم وتقرؤها بتأنٍّ وأنت تنظر في المصحف، وتكرّرها ٩ مرات يوم الحفظ، ثم تصل بها إلى ٣٠ تكرارًا في الأيام التالية. التكرار هو الذي يثبّت الصفحة. عند الانتهاء اضغط «أنهيت حفظي».","تفتحين صفحة اليوم وتقرئينها بتأنٍّ وأنتِ تنظرين في المصحف، وتكرّرينها ٩ مرات يوم الحفظ، ثم تصلين بها إلى ٣٠ تكرارًا في الأيام التالية. التكرار هو الذي يثبّت الصفحة. عند الانتهاء اضغطي «أنهيت حفظي»."],
   ["idle","المراجعة — زر «راجع»","تفتح الصفحات القديمة وآياتها مخفية؛ تتذكر كل آية من حفظك قبل أن تكشفها، ثم تضغط رقم الآية لتتأكد. إن تعثّرت في موضع فأعد قراءته من المصحف ٣ مرات ثم أعد المحاولة. عند الانتهاء اضغط «أنهيت مراجعتي».","تفتحين الصفحات القديمة وآياتها مخفية؛ تتذكرين كل آية من حفظك قبل أن تكشفيها، ثم تضغطين رقم الآية لتتأكدي. إن تعثّرتِ في موضع فأعيدي قراءته من المصحف ٣ مرات ثم أعيدي المحاولة. عند الانتهاء اضغطي «أنهيت مراجعتي»."],
   ["cheer","التسميع (اختياري) — زر «سمّع»","تقرأ من حفظك بلا نظر على شيخ أو زميل أو تسجيل صوتي، ويتابعك هو في المصحف. علّم على كل خطأ أو تردّد وأعد الصفحة حتى تخرج نظيفة. عند الانتهاء اضغط «أنهيت تسميعي».","تقرئين من حفظك بلا نظر على معلّمة أو زميلة أو تسجيل صوتي، وتتابعك هي في المصحف. علّمي على كل خطأ أو تردّد وأعيدي الصفحة حتى تخرج نظيفة. عند الانتهاء اضغطي «أنهيت تسميعي»."]];
@@ -1987,9 +2012,12 @@ var iv=setInterval(function(){
 })();
 </script>
 <script src="robot.js?v=4"></script>
-<script src="musammi.js?v=29"></script>
-<script src="tilawa.js?v=10"></script>
-<script src="ikhtibar.js?v=23"></script>
-<script src="mushafi.js?v=13"></script>
+<script src="musammi.js?v=32"></script>
+<script src="tilawa.js?v=16"></script><script src="tilawa-lite.js?v=1"></script>
+<script src="ikhtibar.js?v=36"></script>
+<script src="mushafi.js?v=23"></script>
+<script src="harvest.js?v=9"></script>
+<script src="guide.js?v=6"></script>
+<script src="dawud.js?v=2"></script>
 <script src="backup.js?v=2"></script>
 </body></html>

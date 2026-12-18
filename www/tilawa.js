@@ -5,6 +5,8 @@
   "use strict";
   var ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.all.min.js", ENGINE = "tilawa-engine.js?v=2";
   var inst = null, loading = null;
+  /* على الجهاز الضعيف يتولّى tilawa-lite.js إنشاء المحرك والتقاط الصوت (ملف مستقل) */
+  function lite() { return weak() && G.MTilawaLite && G.MTilawaLite.supported() ? G.MTilawaLite : null; }
   function supported() { return !!(G.WebAssembly && G.caches && (G.AudioContext || G.webkitAudioContext) && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
   function script(src) {
     return new Promise(function (res, rej) {
@@ -19,10 +21,11 @@
   }
   /* الحساب في خيط خلفي (worker) فلا تعلق الواجهة؛ وإن تعذّر ذلك رجعنا للوضع العادي تلقائيًا */
   function create(onP) {
+    var Lt = lite(); if (Lt) return Lt.create(onP);
     return new Promise(function (res, rej) {
       var settled = false, tk = null;
-      function fallback() { if (settled) return; settled = true; clearTimeout(tk); make(onP, false).then(res, rej); }
-      function touch() { clearTimeout(tk); tk = setTimeout(fallback, 45000); }   /* لا يبدأ الرجوع للوضع العادي ما دام التنزيل يتقدّم */
+      function fallback() { if (settled) return; settled = true; clearTimeout(tk); if (weak()) return rej(new Error("worker unavailable")); make(onP, false).then(res, rej); }
+      function touch() { clearTimeout(tk); tk = setTimeout(fallback, 25000); }   /* لا يبدأ الرجوع للوضع العادي ما دام التنزيل يتقدّم */
       touch();
       make(function (pc) { touch(); if (onP) onP(pc); }, true).then(function (x) { if (settled) return; settled = true; clearTimeout(tk); res(x); }, fallback);
     });
@@ -39,6 +42,7 @@
   }
   /* يُستدعى داخل نقرة المستخدم (يشترطه آيفون). يبقى الميكروفون مفتوحًا طوال الاختبار، ولا يُمرَّر الصوت إلا حين يُضبط sink */
   function openMic() {
+    var Lt = lite(); if (Lt) return Lt.openMic();
     var C = G.AudioContext || G.webkitAudioContext, ctx = new C(), sink = null, closed = false, node = null, buf = [], len = 0, stream = null, src = null, lastChunk = 0, rq = null,
       CON = { audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } };
     ctx.resume().catch(function () {});
@@ -95,13 +99,49 @@
      ST.state: idle (غير منزَّل) | downloading | ready | error. الجاهزية تُحفظ في localStorage (mtl_inst) ويُتحقَّق منها من مخزن النموذج،
      لأن المتصفح قد يمسح المخزن عند ضيق المساحة. */
   var FLAG = "mtl_inst", DECL = "mtl_decl", CACHE = "tilawa-models", ST = { state: "idle", pct: 0, err: "" }, dl = null;
+
+  /* نص القرآن: يُجلب ويُفكّ مرة واحدة ويشاركه المصحف والاختبار، ويُجهَّز في وقت الفراغ حتى لا ينتظره المستخدم عند الضغط على الميكروفون */
+  var QT = null;
+  function qFetch(left) {
+    var net = function () { return fetch("data/quran-text.json").then(function (r) { if (!r.ok) throw 0; return r.json(); }); };
+    var first = G.caches ? G.caches.match("data/quran-text.json").then(function (m) { return m ? m.json() : null; }).catch(function () { return null; }) : Promise.resolve(null);
+    return first.then(function (j) { return j || net(); }).catch(function (e) {
+      if (left <= 0) throw e;
+      return new Promise(function (r) { setTimeout(r, 700); }).then(function () { return qFetch(left - 1); });
+    });
+  }
+  G.MQText = { get: function () { return QT || (QT = qFetch(3).catch(function (e) { QT = null; throw e; })); }, warm: function () { try { G.MQText.get().catch(function () {}); } catch (e) {} } };
+  (G.requestIdleCallback || function (f) { return setTimeout(f, 1800); })(function () { G.MQText.warm(); }, { timeout: 3000 });
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
+  /* جهاز ضعيف: ذاكرة ≤٣ جيجا أو ≤٤ أنوية (يمكن تغييره يدويًا من الإعدادات: mtl_weak = 1 أو 0). عليه نخفّف الحمل ولا نشغّل المحرك الثقيل */
+  function weak() {
+    if (G.MDev) return G.MDev.weak();   /* كاشف الجهاز (device.js): مواصفات + قياس سرعة + اختيار المستخدم */
+    var o = ls("mtl_weak"); if (o === "1") return true; if (o === "0") return false;
+    try { return (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || false; } catch (e) { return false; }
+  }
+  /* هل ملفات تشغيل المحرك (ONNX) محفوظة للعمل بلا إنترنت؟ يحفظها sw.js تلقائيًا في مخزن دائم عند أول تشغيل للمحرك وأنت متصل */
+  function offlineReady() {
+    if (!G.caches || !installed()) return Promise.resolve(false);
+    return G.caches.open("mruntime-v1").then(function (c) { return c.keys(); }).then(function (ks) {
+      var u = ks.map(function (k) { return k.url; });
+      return u.some(function (x) { return /tilawa\.dev.*\.wasm/.test(x); }) && u.some(function (x) { return /jsdelivr.*onnxruntime/.test(x); });
+    }).catch(function () { return false; });
+  }
+  function warmRuntime() {
+    if (!installed() || inst || loading || !supported()) return;
+    var Lt = lite(); if (Lt ? Lt.offline() : navigator.onLine === false) return;
+    offlineReady().then(function (ok) {
+      if (ok) return;
+      load().then(function (x) { if (weak()) { try { if (x && x.dispose) x.dispose(); } catch (e) {} if (inst === x) inst = null; } setUI(); }, function () {});
+    });
+  }
   function installed() { return !!inst || ls(FLAG) === "1"; }
-  function usable() { return supported() && installed(); }
+  /* العادي: متى كان مُنزَّلًا. الضعيف: عند انقطاع الإنترنت (أو إن اختار المستخدم «دائمًا») وإلا تعرّف المتصفح الأخف */
+  function usable() { if (!supported() || !installed()) return false; if (!weak()) return true; var Lt = lite(); return !!(Lt && Lt.wanted()); }
   /* اختار «المتصفح» حديثًا (٧ أيام): لا نكرّر الرسالة عليه، ويبقى التنزيل متاحًا من الإعدادات */
   function declined() { var t = +ls(DECL) || 0; return t > 0 && Date.now() - t < 7 * 864e5; }
   /* هل يلزم سؤال المستخدم قبل أول استعمال؟ */
-  function needs() { return supported() && !installed() && !declined(); }
+  function needs() { return supported() && !installed() && !declined() && !weak(); }
   function emit() { try { document.dispatchEvent(new CustomEvent("mtilawa", { detail: { state: ST.state, pct: ST.pct, err: ST.err, installed: installed(), supported: supported() } })); } catch (e) {} }
   function mark(ok) {
     ls(FLAG, ok ? "1" : null); if (ok) ls(DECL, null);
@@ -134,6 +174,11 @@
     inst = null; loading = null; dl = null;
     return (G.caches ? G.caches.delete(CACHE) : Promise.resolve()).catch(function () {}).then(function () { ST.state = "idle"; ST.pct = 0; ST.err = ""; ls(FLAG, null); emit(); });
   }
+  /* حساسية التدقيق: مدة انتظار تأكيد الخطأ بعد سماعه (تتيح للقارئ تصحيح نفسه). ١ متساهل، ٢ متوازن (الافتراضي)، ٣ صارم */
+  var LVMS = { 1: 1200, 2: 700, 3: 450 };
+  function level() { var v = +ls("mtl_lv"); return v >= 1 && v <= 3 ? v : 2; }
+  /* في قراءة الورد (lenient): لا يُعلَّم خطأ إلا بثقة أعلى وبعد مهلة أطول تتيح للقارئ تصحيح نفسه، فتقلّ الأخطاء الكاذبة */
+  function policy(len) { return len ? { confirm: { after: "delay", ms: Math.max(1500, LVMS[level()]) }, minConfidence: .78 } : { confirm: { after: "delay", ms: LVMS[level()] } }; }
   function AR(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
   function errText(e) {
     if (e === "offline" || navigator.onLine === false) return "لا يوجد اتصال بالإنترنت. اتصل ثم أعد المحاولة.";
@@ -201,10 +246,10 @@
   function ensure() {
     if (!supported()) return Promise.resolve("browser");
     if (installed()) return Promise.resolve("ready");
-    if (declined()) return Promise.resolve("browser");
+    if (declined() || weak()) return Promise.resolve("browser");
     return ask();
   }
-  function prefetch() { if (inst || loading || !usable() || navigator.onLine === false) return; load().catch(function () {}); }   /* يُستدعى عند الحاجة فقط، ولا يُنزِّل شيئًا لم يوافق عليه المستخدم */
+  function prefetch() { if (inst || loading || !usable()) return; var go = function () { if (!inst && !loading) load().catch(function () {}); }; setTimeout(go, 250); }   /* تسخين المحرك المُنزَّل عند دخول شاشة تسميع فيبدأ الإصغاء فور الضغط */   /* يُستدعى عند الحاجة فقط، ولا يُنزِّل شيئًا لم يوافق عليه المستخدم */
 
   /* ----- قسم «الإعدادات» ----- */
   function setUI() {
@@ -218,10 +263,28 @@
     btn.hidden = ins && !d; btn.disabled = d; btn.textContent = d ? "جارٍ التنزيل…" : (er ? "أعد المحاولة" : "تنزيل المحرك");
     del.hidden = !ins || d;
     msg.hidden = !er; if (er) msg.textContent = errText(ST.err);
+    var dw = $("devWhy"); if (dw && G.MDev) dw.textContent = G.MDev.text();
+    var of = $("tlOff"); if (of) { if (!ins || d) of.hidden = true; else offlineReady().then(function (ok) { of.hidden = false; of.textContent = ok ? "جاهز للتسميع بلا إنترنت ✓" : "سيُجهَّز للعمل بلا إنترنت تلقائيًا عند اتصالك بالإنترنت."; }); }
+    var wl = $("tlWl"); if (wl) { var wv = ls("mtl_wl") === "1" ? "1" : "o"; [].forEach.call(wl.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === wv)); }); wl.parentNode.hidden = !(G.MDev && G.MDev.weak()); }
   }
   function wireUI() {
     var $ = function (i) { return document.getElementById(i); }; if (!$("tlSec")) return;
     $("tlBtn").onclick = function () { download().catch(function () {}); };
+    var wk = $("tlWk");
+    if (wk) {
+      var paintWk = function () { var o = ls("mtl_weak") || "a"; [].forEach.call(wk.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === o)); }); };
+      wk.onclick = function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return; ls("mtl_weak", b.dataset.v === "a" ? null : b.dataset.v); if (G.MDev) G.MDev.refresh(); paintWk(); setUI(); };
+      paintWk();
+    }
+    var wl = $("tlWl");
+    if (wl) wl.onclick = function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return; ls("mtl_wl", b.dataset.v === "1" ? "1" : null); setUI(); };
+    if (G.MDev) G.MDev.on(setUI);
+    var lv = $("tlLv");
+    if (lv) {
+      var paintLv = function () { [].forEach.call(lv.children, function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === level())); }); };
+      lv.onclick = function (e) { var b = e.target.closest && e.target.closest("button"); if (!b) return; ls("mtl_lv", b.dataset.v); paintLv(); };
+      paintLv();
+    }
     $("tlDel").onclick = function () {
       if (!confirm("حذف المحرك من جهازك؟ يمكنك تنزيله مرة أخرى متى شئت.")) return;
       remove().then(setUI);
@@ -231,7 +294,7 @@
     setUI();
   }
   /* لا تنزيل ولا تجهيز عند الفتح: فحص خفيف فقط لمخزن النموذج (هل ما زال موجودًا؟) */
-  function auto() { setTimeout(function () { check().then(wireUI, wireUI); }, 1500); }
+  function auto() { setTimeout(function () { check().then(wireUI, wireUI); }, 1500); setTimeout(warmRuntime, 20000); }
   if (document.readyState === "complete") auto(); else G.addEventListener("load", auto);
 
   /* ===== متتبّع الصفحة: يربط جلسات Tilawa بكلمات صفحة معروضة =====
@@ -239,6 +302,7 @@
      cb.pos(ix, first): الكلمة ix نطقها القارئ (موضع مؤكَّد). cb.err(ix): خطأ مؤكَّد في الكلمة ix.
      الصفحة التي تضم سورتين تُفتح لها جلسة لكل سورة حتى يتحدد موضع القارئ، ثم تبقى جلسة سورته وحدها. */
   function track(items, cb) {
+    var LEN = !!(cb && cb.lenient);
     var segs = [], sess = [], alive = false, tk = 0, mic = null, til = null, flushing = false, fr = null, fk = "", fn = 0;
     items.forEach(function (it, ix) {
       var sg = segs[segs.length - 1], g;
@@ -255,7 +319,7 @@
     function kill(o) { o.dead = true; try { o.ses.dispose(); } catch (e) {} }
     function open(sg) {
       var o = { sg: sg, dead: false, ses: null };
-      try { o.ses = til.startMemorization({ surah: sg.s, fromAyah: sg.from, toAyah: sg.to }, { confirm: { after: "delay", ms: 1100 } }); } catch (e) { return null; }
+      try { o.ses = til.startMemorization({ surah: sg.s, fromAyah: sg.from, toAyah: sg.to }, policy(LEN)); } catch (e) { return null; }
       o.ses.subscribe(function (ev) { onEv(o, ev); });
       sess.push(o); return o;
     }
@@ -277,7 +341,7 @@
     }
     /* القارئ يقرأ من موضع آخر في المصحف: جلسة تلاوة حرة تكشف السورة والآية فننتقل إليها */
     function freeOn() {
-      if (fr || flushing || !alive || !til || !cb.jump) return;
+      if (weak() || fr || flushing || !alive || !til || !cb.jump) return;
       try { fr = til.startFreeRecitation({}); fr.subscribe(onFree); fk = ""; fn = 0; } catch (e) { fr = null; }
     }
     function freeOff() { if (fr) { var x = fr; fr = null; try { x.dispose(); } catch (e) {} } }
@@ -290,37 +354,41 @@
       k = w.surah + ":" + w.ayah; if (fk === k) fn++; else { fk = k; fn = 1; }
       if (fn >= 2 && cb.jump) { j = cb.jump; freeOff(); j(w.surah, w.ayah, w.word); }
     }
+    var pend = null;   /* صوت يُخزَّن مؤقتًا ريثما يجهز المحرك، فلا تضيع كلمة من القارئ */
     function feed(pcm, rate) {
+      if (pend) { if (pend.length < 400) pend.push([pcm, rate]); return; }
       sess.forEach(function (o) { if (!o.dead) o.ses.pushAudio(pcm, rate).catch(function () {}); });
       if (fr) fr.pushAudio(pcm, rate).catch(function () {});
     }
+    function flush() { var q = pend; pend = null; if (q) q.forEach(function (c) { feed(c[0], c[1]); }); }
     var tr = {
       segs: segs,
       /* at: فهرس الكلمة التي يُتوقع البدء منها (صفحة تالية)، أو -1 إن كان الموضع مجهولًا فتُفتح جلسة لكل سورة في الصفحة */
       begin: function (m, at) {
         var my = ++tk, first = segs.filter(function (g) { return at >= g.lo && at <= g.hi; })[0];
-        mic = m; alive = true; flushing = false;
+        mic = m; alive = true; flushing = false; pend = [];
+        mic.listen(feed);   /* الإصغاء يبدأ الآن؛ ما يُقرأ قبل جاهزية المحرك يُحفظ ثم يُمرَّر كله */
         return load().then(function (t) {
           if (!alive || my !== tk) return;
           til = t; sess = [];
           (at >= 0 && first ? [first] : segs).forEach(open);
           if (!sess.length) throw new Error("no passage");
           if (at < 0) freeOn();
-          mic.listen(feed);
+          flush();
         });
       },
       /* ننهي الجلسات ليحسم المحرك الأخطاء المعلّقة، ثم يكتمل الوعد */
       finish: function () {
         var my = tk; flushing = true; freeOff(); if (mic) mic.listen(null);
         return new Promise(function (res) {
-          var d = false, t = setTimeout(go, 1500);
+          var d = false, t = setTimeout(go, 1000);
           function go() { if (d) return; d = true; clearTimeout(t); res(); }
           Promise.all(sess.map(function (o) { return o.dead ? 0 : o.ses.end().catch(function () {}); })).then(go, go);
         }).then(function () { if (my === tk) tr.drop(); });
       },
-      drop: function () { freeOff(); alive = false; tk++; if (mic) mic.listen(null); sess.forEach(kill); sess = []; }
+      drop: function () { freeOff(); alive = false; tk++; pend = null; if (mic) mic.listen(null); sess.forEach(kill); sess = []; }
     };
     return tr;
   }
-  G.MTilawa = { supported: supported, installed: installed, usable: usable, needs: needs, declined: declined, ask: ask, ensure: ensure, download: download, remove: remove, check: check, state: function () { return { state: ST.state, pct: ST.pct, err: ST.err }; }, load: load, openMic: openMic, prefetch: prefetch, track: track, ready: function () { return !!inst; } };
+  G.MTilawa = { weak: weak, policy: policy, level: level, supported: supported, installed: installed, usable: usable, needs: needs, declined: declined, ask: ask, ensure: ensure, download: download, remove: remove, check: check, state: function () { return { state: ST.state, pct: ST.pct, err: ST.err }; }, load: load, openMic: openMic, prefetch: prefetch, track: track, ready: function () { return !!inst; }, offlineReady: offlineReady, lite: lite };
 })(typeof window !== "undefined" ? window : globalThis);
