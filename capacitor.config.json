@@ -5,6 +5,7 @@
   "backgroundColor": "#041029",
   "server": {
     "url": "https://muraj3ti1.github.io/Muraj3tiapp/",
+    "errorPath": "offline.html",
     "allowNavigation": [
       "*.firebaseapp.com",
       "accounts.google.com"
