@@ -141,7 +141,11 @@
   /* اختار «المتصفح» حديثًا (٧ أيام): لا نكرّر الرسالة عليه، ويبقى التنزيل متاحًا من الإعدادات */
   function declined() { var t = +ls(DECL) || 0; return t > 0 && Date.now() - t < 7 * 864e5; }
   /* هل يلزم سؤال المستخدم قبل أول استعمال؟ */
-  function needs() { return supported() && !installed() && !declined() && !weak(); }
+  /* داخل تطبيق الأندرويد نعرض تنزيل المحرك المحلي (الخفيف) حتى على الجهاز «الضعيف»، وإلا لن يعمل التسميع بلا إنترنت أبدًا.
+     وكذلك إن تعطّل التعرّف الأصلي في التطبيق (G.MNatBad). نعرضه فقط ونحن متصلون ليمكن تنزيله. */
+  function isApp() { try { return !!(G.Capacitor && G.Capacitor.isNativePlatform && G.Capacitor.isNativePlatform()); } catch (e) { return false; } }
+  function offerWeak() { return (isApp() || !!G.MNatBad) && navigator.onLine !== false; }
+  function needs() { return supported() && !installed() && !declined() && (!weak() || offerWeak()); }
   function emit() { try { document.dispatchEvent(new CustomEvent("mtilawa", { detail: { state: ST.state, pct: ST.pct, err: ST.err, installed: installed(), supported: supported() } })); } catch (e) {} }
   function mark(ok) {
     ls(FLAG, ok ? "1" : null); if (ok) ls(DECL, null);
@@ -174,15 +178,51 @@
     inst = null; loading = null; dl = null;
     return (G.caches ? G.caches.delete(CACHE) : Promise.resolve()).catch(function () {}).then(function () { ST.state = "idle"; ST.pct = 0; ST.err = ""; ls(FLAG, null); emit(); });
   }
-  /* حساسية التدقيق: مدة انتظار تأكيد الخطأ بعد سماعه (تتيح للقارئ تصحيح نفسه). ١ متساهل، ٢ متوازن (الافتراضي)، ٣ صارم */
-  var LVMS = { 1: 1200, 2: 700, 3: 450 };
+  /* حساسية التدقيق (١ متساهل، ٢ متوازن وهو الافتراضي، ٣ صارم). تؤثّر في ثلاثة أمور معًا فيظهر الفرق فعلًا:
+       ١) مدة انتظار تأكيد الخطأ بعد سماعه (تتيح للقارئ تصحيح نفسه)،
+       ٢) حدّ ثقة المحرك الأدنى لاعتبار الكلمة خطأً،
+       ٣) مرشّح لأنواع الأخطاء (accept): الصارم لا يُمرّر شيئًا ولو حرفًا واحدًا؛ المتوازن يتجاوز عن انزلاق حرف واحد حين تكون ثقة المحرك منخفضة؛
+          المتساهل يتجاوز عن الفروق الصوتية الطفيفة داخل الكلمة وعن الكلمة الزائدة منخفضة الثقة، لكنه يعلّم تبديل الكلمة أو نسيانها أو القفز دائمًا. */
+  var LVMS = { 1: 1500, 2: 700, 3: 250 };
+  var LVCONF = { 1: .8, 2: .6, 3: .4 };
   function level() { var v = +ls("mtl_lv"); return v >= 1 && v <= 3 ? v : 2; }
   /* في قراءة الورد (lenient): لا يُعلَّم خطأ إلا بثقة أعلى وبعد مهلة أطول تتيح للقارئ تصحيح نفسه، فتقلّ الأخطاء الكاذبة */
-  function policy(len) { return len ? { confirm: { after: "delay", ms: Math.max(1500, LVMS[level()]) }, minConfidence: .78 } : { confirm: { after: "delay", ms: LVMS[level()] } }; }
+  function policy(len) {
+    var lv = level();
+    return len ? { confirm: { after: "delay", ms: Math.max(1500, LVMS[lv]) }, minConfidence: Math.max(.78, LVCONF[lv]) } : { confirm: { after: "delay", ms: LVMS[lv] }, minConfidence: LVCONF[lv] };
+  }
+  /* مسافة التحرير بين نصّين (للمقارنة بين المتوقَّع والمسموع) */
+  function lev(a, b) {
+    var m = a.length, n = b.length, p = [], i, j, c, t;
+    for (j = 0; j <= n; j++) p[j] = j;
+    for (i = 1; i <= m; i++) { t = p[0]; p[0] = i; for (j = 1; j <= n; j++) { c = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, t + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1)); t = c; } }
+    return p[n];
+  }
+  function flat(x) { return Array.isArray(x) ? x.map(function (y) { return y && y.p != null ? y.p : y; }).join("") : String(x == null ? "" : x); }
+  /* هل يُعدّ حدث الخطأ (ev) خطأً بحسب مستوى التدقيق؟ lv اختياري للاختبار */
+  function accept(ev, lv) {
+    lv = lv || level();
+    if (lv >= 3) return true;                                  /* صارم: كل ما كشفه المحرك يُعلَّم */
+    var cls = ev && ev.errorClass, conf = ev && typeof ev.confidence === "number" ? ev.confidence : 1;
+    if (cls === "skipped_passage" || cls === "omitted_word") return true;   /* نسيان كلمة أو قفز: خطأ في كل المستويات */
+    var ex = flat(ev && ev.expected), ob = flat(ev && ev.observed), d = ex && ob ? lev(ex, ob) : 99, r = ex && ob ? d / Math.max(ex.length, ob.length) : 1;
+    if (cls === "added_word") return lv === 2 ? conf >= .7 : conf >= .9;    /* كلمة زائدة: لا تُعلَّم في المتساهل إلا بثقة عالية جدًا */
+    if (cls === "wrong_word") {
+      if (lv === 2) return !(d <= 1 && conf < .75);              /* متوازن: يتجاوز عن انزلاق حرف واحد إن كانت الثقة ضعيفة */
+      return !((d <= 1 || r <= .25) && conf < .95);              /* متساهل: يتجاوز عن فرق طفيف داخل الكلمة، ولا يتجاوز عن كلمة مبدَّلة */
+    }
+    return true;
+  }
   function AR(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  /* معلومات تشخيص قصيرة تُلحَق برسالة الخطأ: إصدار WebView، دعم SIMD، الخيوط الخلفية */
+  function diag() {
+    var ua = navigator.userAgent || "", cv = (ua.match(/Chrome\/(\d+)/) || [])[1] || "?", sm = 0;
+    try { sm = G.WebAssembly && G.WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11])) ? 1 : 0; } catch (x) {}
+    return "wv" + cv + " simd" + sm + " worker" + (G.Worker ? 1 : 0) + " app" + (isApp() ? 1 : 0);
+  }
   function errText(e) {
     if (e === "offline" || navigator.onLine === false) return "لا يوجد اتصال بالإنترنت. اتصل ثم أعد المحاولة.";
-    return "تعذّر تنزيل المحرك. تأكد من اتصالك وأعد المحاولة.";
+    return "تعذّر تنزيل المحرك. تأكد من اتصالك وأعد المحاولة." + (e ? " [" + String(e).slice(0, 400) + "] {" + diag() + "}" : "");   /* السبب الحقيقي بين قوسين ليسهل تشخيصه */
   }
   var SIZE = "نحو ٢٥ إلى ٦٨ ميجابايت بحسب جهازك";
 
@@ -246,7 +286,7 @@
   function ensure() {
     if (!supported()) return Promise.resolve("browser");
     if (installed()) return Promise.resolve("ready");
-    if (declined() || weak()) return Promise.resolve("browser");
+    if (declined() || (weak() && !offerWeak())) return Promise.resolve("browser");
     return ask();
   }
   function prefetch() { if (inst || loading || !usable()) return; var go = function () { if (!inst && !loading) load().catch(function () {}); }; setTimeout(go, 250); }   /* تسخين المحرك المُنزَّل عند دخول شاشة تسميع فيبدأ الإصغاء فور الضغط */   /* يُستدعى عند الحاجة فقط، ولا يُنزِّل شيئًا لم يوافق عليه المستخدم */
@@ -294,7 +334,12 @@
     setUI();
   }
   /* لا تنزيل ولا تجهيز عند الفتح: فحص خفيف فقط لمخزن النموذج (هل ما زال موجودًا؟) */
-  function auto() { setTimeout(function () { check().then(wireUI, wireUI); }, 1500); setTimeout(warmRuntime, 20000); }
+  function auto() {
+    setTimeout(function () { check().then(wireUI, wireUI); }, 1500);
+    /* المحرك المحلي المُنزَّل يُجهَّز في وقت الفراغ بعد الفتح، فلا ينتظر المستخدم عند أول ضغطة (الإصغاء كان يتأخر بلا إنترنت) */
+    setTimeout(function () { try { if (usable()) prefetch(); } catch (e) {} }, 8000);
+    setTimeout(warmRuntime, 20000);
+  }
   if (document.readyState === "complete") auto(); else G.addEventListener("load", auto);
 
   /* ===== متتبّع الصفحة: يربط جلسات Tilawa بكلمات صفحة معروضة =====
@@ -336,7 +381,7 @@
         if (nx && ix >= o.sg.hi && !flushing && !sess.some(function (x) { return x.sg === nx; })) open(nx);   /* وصل لآخر السورة: نجهّز التالية */
       } else if (ev.type === "checker" && (ev.state === "confirmed" || ev.state === "resolved")) {
         ix = idxOf(o.sg, ev.location); if (ix < 0) return;
-        if (ev.state === "confirmed") cb.err(ix); else if (cb.fix) cb.fix(ix);   /* resolved: أعاد القارئ الكلمة فصحّحها */
+        if (ev.state === "confirmed") { if (accept(ev)) cb.err(ix); } else if (cb.fix) cb.fix(ix);   /* resolved: أعاد القارئ الكلمة فصحّحها */
       }
     }
     /* القارئ يقرأ من موضع آخر في المصحف: جلسة تلاوة حرة تكشف السورة والآية فننتقل إليها */
@@ -390,5 +435,5 @@
     };
     return tr;
   }
-  G.MTilawa = { weak: weak, policy: policy, level: level, supported: supported, installed: installed, usable: usable, needs: needs, declined: declined, ask: ask, ensure: ensure, download: download, remove: remove, check: check, state: function () { return { state: ST.state, pct: ST.pct, err: ST.err }; }, load: load, openMic: openMic, prefetch: prefetch, track: track, ready: function () { return !!inst; }, offlineReady: offlineReady, lite: lite };
+  G.MTilawa = { weak: weak, policy: policy, level: level, accept: accept, supported: supported, installed: installed, usable: usable, needs: needs, declined: declined, ask: ask, ensure: ensure, download: download, remove: remove, check: check, state: function () { return { state: ST.state, pct: ST.pct, err: ST.err }; }, load: load, openMic: openMic, prefetch: prefetch, track: track, ready: function () { return !!inst; }, offlineReady: offlineReady, lite: lite };
 })(typeof window !== "undefined" ? window : globalThis);

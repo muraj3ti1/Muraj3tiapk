@@ -645,20 +645,25 @@
     try {
       var C = G.Capacitor;
       if (!(C && C.isNativePlatform && C.isNativePlatform())) return null;
-      return (C.Plugins && C.Plugins.SpeechRecognition) || null;
+      var p = C.Plugins && C.Plugins.SpeechRecognition;
+      /* الصفحة تُحمَّل من الموقع (server.url) فقد لا يُنشئ الجسر كائن Plugins لكل إضافة: نطلب وكيل الإضافة صراحةً */
+      if (!p && C.registerPlugin) { try { p = C.registerPlugin("SpeechRecognition"); } catch (e) {} }
+      return p || null;
     } catch (e) { return null; }
   }
+  function isApp() { try { return !!(G.Capacitor && G.Capacitor.isNativePlatform && G.Capacitor.isNativePlatform()); } catch (e) { return false; } }
+  var NONATIVE = "نسخة التطبيق المثبّتة لا تتضمن مكوّن التعرّف الصوتي. ثبّت أحدث نسخة من التطبيق، أو نزّل محرك التسميع المحلي من «الإعدادات».";
   function nativeEngine(P) {
-    var hs = [], last = "", alive = false, wd = null, fast = 0, t0 = 0;
-    function clean() { clearTimeout(wd); hs.forEach(function (h) { try { h.remove(); } catch (e) {} }); hs = []; }
+    var hs = [], last = "", alive = false, wd = null, sd = null, fast = 0, t0 = 0, lastErr = "";
+    function clean() { clearTimeout(wd); clearTimeout(sd); hs.forEach(function (h) { try { h.remove(); } catch (e) {} }); hs = []; }
     return {
       start: function (cb, onEnd) {
         var ended = false; alive = true; last = ""; t0 = Date.now();
         function fin(err) {
           if (ended) return; ended = true; clean();
           if (!err && last && alive) { var t = last; last = ""; cb(t, true); }
-          if (Date.now() - t0 < 800) fast++; else fast = 0;
-          if (!err && fast >= 4) err = "service-not-allowed";   /* فشل متكرر فوري: لا نعيد المحاولة إلى ما لا نهاية */
+          if (Date.now() - t0 < 1500) fast++; else fast = 0;
+          if (!err && fast >= 4) { err = "native-fail"; G.MNatBad = true; G.MNatErr = lastErr || "no-result"; }   /* فشل متكرر فوري: لا نعيد المحاولة إلى ما لا نهاية، ونعرض سببه الحقيقي بدل رسالة الميكروفون */
           onEnd(err);
         }
         function arm() { clearTimeout(wd); wd = setTimeout(function () { try { P.stop(); } catch (e) {} fin(); }, 9000); }
@@ -672,7 +677,8 @@
               var m = d && d.matches; if (!m || !m[0] || !alive) return;
               last = m.length > 1 ? bestAlt(m.filter(Boolean).map(function (x) { return { t: x }; })).t : m[0]; cb(last, false); arm();
             }),
-            P.addListener("listeningState", function (d) { if (d && d.status === "stopped") fin(); })
+            /* «توقّف» يصل قبل النتيجة النهائية: ننتظر قليلًا حتى لا نبدأ جلسة جديدة والمعرّف السابق ما زال يسلّم نتيجته (فتضيع الكلمات أو يرفض النظام الجلسة) */
+            P.addListener("listeningState", function (d) { if (!d) return; if (d.status === "stopped") { clearTimeout(sd); sd = setTimeout(fin, 700); } else if (d.status === "started") clearTimeout(sd); })
           ]);
         }).then(function (h) {
           hs = h; arm();
@@ -680,7 +686,7 @@
         }).then(function (r) {
           if (r && r.matches && r.matches[0]) { last = r.matches.length > 1 ? bestAlt(r.matches.filter(Boolean).map(function (x) { return { t: x }; })).t : r.matches[0]; fin(); }
         }).catch(function (e) {
-          var m = String((e && e.message) || e);
+          var m = String((e && e.message) || e); lastErr = m;
           fin(/permission|not-allowed|denied/i.test(m) ? "not-allowed" : (/network|connect/i.test(m) ? "network" : "aborted"));
         });
       },
@@ -707,6 +713,8 @@
   function tOK() { return !st.noT && !!G.MTilawa && !!G.MTilawa.track && (G.MTilawa.usable ? G.MTilawa.usable() : G.MTilawa.supported()); }
   /* المحرك مدعوم لكنه لم يُنزَّل بعد ولم يرفضه المستخدم: نسأله أولًا بدل تنزيله خفية */
   function tNeed() { return !st.noT && !!G.MTilawa && !!G.MTilawa.track && !!G.MTilawa.needs && G.MTilawa.needs(); }
+  /* مازن ينبّه المستخدم إلى الإعدادات المناسبة لهاتفه حين يتعذّر المسمّع (مرة كل ٢٤ ساعة على الأكثر) */
+  function weakTip() { try { if (G.MGuide && G.MGuide.weak) setTimeout(function () { try { G.MGuide.weak(); } catch (e) {} }, 1500); } catch (e) {} }
   function tClose() { if (st.mic) { try { st.mic.close(); } catch (e) {} st.mic = null; } }
   function tDrop() { clearTimeout(st.te); clearTimeout(st.tg); st.ending = false; if (st.tr) { var t = st.tr; st.tr = null; t.drop(); } }
   function tFail(e) {
@@ -718,18 +726,43 @@
     tDrop(); st.terr = {};
     if (!W.length || !st.mic) return;
     items = W.map(function (w) { var q = w.k.split(":"), c = cnt[w.k] || 0; cnt[w.k] = c + 1; return { s: +q[0], a: +q[1], o: w.loose ? c : w.i }; });
-    st.rr0 = -1;
+    st.rr0 = -1; st.hold = null; st.ao = null;
     tr = st.tr = G.MTilawa.track(items, { pos: function (ix) { tPos(tr, ix); }, err: function (ix) { tErr(tr, ix); }, fix: function (ix) { tFix(tr, ix); } });
     if (!G.MTilawa.ready()) toast("جارٍ تجهيز محرك التسميع…", "", 20000);
     st.mic.ready.then(function () { return tr.begin(st.mic, seq ? 0 : -1); })
       .then(function () { if (st.tr === tr) toast(""); })
       .catch(function (e) { if (st.tr === tr) tFail(e); });
   }
+  /* بعد أن يبدأ القارئ: إن قفز أكثر من آية لا نُقدّم المؤشّر؛ يظهر الخطأ ويبقى الانتظار عند أول موضع لم يُقرأ، فيقرأ منه أو يكبس الآية لتظهر ثم يكمل */
+  function ayOrd() { var o = [], n = 0, k = "", i; for (i = 0; i < W.length; i++) { if (W[i].k !== k) { k = W[i].k; n++; } o.push(n); } return o; }
+  function mGap(ix) {
+    if (st.pos < 0 || st.pos >= W.length || ix <= st.pos) return false;
+    if (!st.ao || st.ao.length !== W.length) st.ao = ayOrd();
+    return st.ao[ix] - st.ao[st.pos] >= 2;
+  }
+  function mHold() {
+    var p = st.pos;
+    if (st.hold && st.hold.p === p) return;
+    st.hold = { p: p };
+    if (!st.terr[p]) { st.terr[p] = 1; st.errs++; markErr(p, p + 1); }
+    beep();
+  }
+  function mHoldReveal(key) {
+    if (!st.hold || !st.on || st.pos < 0 || st.pos >= W.length) return;
+    var p = st.pos, i, q = -1;
+    if (!st.ao || st.ao.length !== W.length) st.ao = ayOrd();
+    for (i = p; i < W.length; i++) if (W[i].k === key) q = i;
+    if (q < p) return;
+    for (i = p; i <= q; i++) if (W[i] && !st.terr[i]) reveal(i);
+    st.pos = q + 1; st.hold = null; st.rr0 = -1; adv();
+    if (st.pos >= W.length && st.tr) tEnd(st.tr);
+  }
   function tPos(tr, ix) {
     var i, p = ix + 1;
     if (st.tr !== tr || !st.on || st.ending) return;
+    if (mGap(ix)) { mHold(); return; }
     if (st.pos < 0) { st.s0 = ix <= 4 ? 0 : ix; for (i = 0; i < p; i++) if (!st.terr[i]) reveal(i); }   /* بداية حرّة: تظهر الكلمات التي قبل موضع القارئ بلا خطأ */
-    else if (p > st.pos) { for (i = st.pos; i < p; i++) if (!st.terr[i]) reveal(i); }
+    else if (p > st.pos) { if (st.hold && st.hold.p >= st.pos && st.hold.p < p) { var hp = st.hold.p; st.hold = null; tFix(tr, hp); } for (i = st.pos; i < p; i++) if (!st.terr[i]) reveal(i); }
     else if (ix < st.pos - 1) { st.rr0 = st.rr0 < 0 ? ix : Math.min(st.rr0, ix); }   /* أعاد القارئ من موضع أقدم */
     else if (st.rr0 < 0) return;
     if (st.rr0 >= 0) { for (i = st.rr0; i < p; i++) if (st.terr[i]) tFix(tr, i); if (p >= st.pos) st.rr0 = -1; }   /* ما أعاده صحيحًا يزول خطؤه */
@@ -743,6 +776,7 @@
   }
   function tErr(tr, ix) {
     if (st.tr !== tr || !st.on || st.pos < 0 || st.terr[ix] || ix < Math.max(0, st.s0)) return;
+    if (mGap(ix)) { mHold(); return; }
     st.terr[ix] = 1; st.errs++; markErr(ix, ix + 1); beep();
     /* لا ننتظر أن يصحّح القارئ: نتجاوز الكلمة المخطوءة فورًا ونتابع ما بعدها. وإن أعادها صحيحة زال خطؤها (tFix) */
     if (st.pos <= ix) {
@@ -766,7 +800,7 @@
   function resetPage() {
     var carry = st.wait, far = st.far; st.far = false;   /* انتقال تلقائي: لا نمسح الكلام المنطوق، فقد يكون القارئ بدأ الصفحة التالية */
     if (!carry) { st.fin = []; st.fc = []; st.itx = []; st.j = 0; }
-    st.sus = ""; st.we = {}; clearTimeout(st.gt); clearTimeout(st.ft); st.pos = -1; st.s0 = -1; st.errs = 0; st.erred = false; st.max = 0; st.rr = false; st.wait = false; st.peek = null;
+    st.sus = ""; st.we = {}; clearTimeout(st.gt); clearTimeout(st.ft); st.pos = -1; st.s0 = -1; st.errs = 0; st.erred = false; st.max = 0; st.rr = false; st.wait = false; st.peek = null; st.hold = null; st.ao = null;
     clearTimeout(st.tm); clearTimeout(st.wt);
     W = buildWords();
     if (st.on) lock();
@@ -805,7 +839,7 @@
         return;
       }
       st.useT = false;
-      var en = engine(); if (!en) return toast(NOSR, "", 6000);
+      var en = engine(); if (!en) { tClose(); toast(isApp() ? NONATIVE : NOSR, "", 8000); weakTip(); return; }
       toast("");
       st.tmo = 700; st.rec = en; st.on = true; setLive(true);
       resetPage(); lock();
@@ -815,7 +849,11 @@
         en.start(onSpeech, function (e2) {
           if (!st.on) return;
           if (e2 === "not-allowed" || e2 === "service-not-allowed") { toast("اسمح للموقع باستخدام الميكروفون.", "", 7000); return stop(true); }
-          if (e2 === "network" || e2 === "language-not-supported") { toast(NONET, "", 6000); return stop(true); }
+          if (e2 === "network" || e2 === "language-not-supported") { if (isApp()) G.MNatBad = true; toast(NONET, "", 6000); stop(true); if (navigator.onLine) weakTip(); return; }
+          if (e2 === "native-fail") {   /* التعرّف الأصلي لا يعمل: نبيّن السبب، وإن كان المحرك المحلي مُنزَّلًا استُعمل في الضغطة التالية، وإلا عُرض تنزيله */
+            toast("تعذّر التعرّف الصوتي الأصلي (" + String(G.MNatErr || "").slice(0, 80) + "). تأكد من تطبيق Google والإنترنت، أو نزّل محرك التسميع المحلي ثم اضغط الزر مرة أخرى.", "", 9000);
+            stop(true); weakTip(); return;
+          }
           setTimeout(run, 30);   /* إعادة تشغيل فورية حتى لا تضيع كلمات بين الجلسات */
         });
       };
@@ -853,6 +891,8 @@
     var f = $("msFab"), m = G.tjState && G.tjState.mode, q = $("t-qurani"), vis = q && !q.classList.contains("hide") && (m === "review" || m === "tasmee");
     if (f) f.classList.toggle("on", !!vis);
     if (vis) paintRobot();
+    /* تسخين المحرك المحلي مسبقًا بمجرد ظهور زر المسمّع، فيبدأ الإصغاء فور الضغط (خصوصًا بلا إنترنت) */
+    if (vis) { try { if (G.MTilawa && G.MTilawa.usable && G.MTilawa.usable()) G.MTilawa.prefetch(); } catch (e) {} }
     if (st.on && (!vis)) stop();
   }
   function init() {
@@ -861,6 +901,11 @@
     css(); fabInit();
     /* زر إخفاء/إظهار الآيات: الكلمات المكشوفة بالمسمّع تُمسح أولًا، وإلا بقيت ظاهرة رغم الإخفاء */
     var hb = $("tjHideAya"); if (hb) hb.addEventListener("click", function () { clearRev(); });
+    /* كبس رقم آية أثناء توقف «التخطّي»: تظهر الآية ثم يكمل القارئ بعدها */
+    var mtx = $("mushafText"); if (mtx) mtx.addEventListener("click", function (e) {
+      var n = e.target.closest && e.target.closest(".aya-num"); if (!n || !st.hold) return;
+      var k = n.dataset.a; setTimeout(function () { var t = mtx.querySelector('.aya-t[data-a="' + k + '"]'); if (t && t.classList.contains("rev")) mHoldReveal(k); }, 0);
+    });
     document.addEventListener("mrobot", function () { st.g = ""; paintRobot(); });
     $("tjModes").addEventListener("click", function () { setTimeout(syncBar, 0); });
     var fin = $("tjFin"); if (fin && G.ResizeObserver) new ResizeObserver(function () { document.documentElement.style.setProperty("--ms-fin", fin.offsetHeight + "px"); }).observe(fin);
