@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
-<script src="device.js?v=2"></script>
+<script src="device.js?v=3"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
@@ -86,7 +86,7 @@ ol,ul{padding-inline-start:22px}
 .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
 .dots button{width:9px;height:9px;min-width:0;padding:0;border-radius:9px;border:0;background:rgba(255,255,255,.3);transition:width .3s}
 .dots button[aria-current=true]{background:#7fb0ff;width:22px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*:not(:where(#intro,#intro *,.sf-intro,.sf-intro *)){transition:none!important}}
 #intro{min-height:92dvh;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 16px 40px;background:radial-gradient(120% 70% at 50% 0,var(--acc2),var(--bg) 70%)}
 #intro.hide{display:none}
 .bism{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:clamp(22px,5vw,30px);color:var(--acc);margin:0;text-align:center}
@@ -113,7 +113,9 @@ ol,ul{padding-inline-start:22px}
 .dots button{width:11px;height:11px;min-width:0;padding:0;border:0;border-radius:50%;background:var(--line)}
 .dots button[aria-current=true]{background:var(--acc);width:26px;border-radius:8px}
 .cta{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:26px;padding:10px 64px;border-radius:99px;margin-top:10px}
-@media(prefers-reduced-motion:reduce){#slide.in{animation:none}}
+/* انتقال شرائح المقدمة يعمل دائمًا: على الأجهزة الضعيفة والكمبيوتر */
+#slide.in,html.lite #slide.in{animation:sIn .6s ease both!important;animation-duration:.6s!important}
+#slide.out,html.lite #slide.out{transition:opacity .25s ease,transform .25s ease!important}
 
 /* ===== قرآني: المصحف الملون ===== */
 :root{--tj-lazim:#8f0d24;--tj-wajib:#e0282d;--tj-jawaz:#e56a00;--tj-madd2:#a36b00;--tj-ghunna:#1e8a3c;--tj-gray:#8f8f8f;--tj-tafkhim:#1e3a8a;--tj-qalqala:#1f7fd0;--pg:#f6edd6;--pgline:#2f7d4a;--gold:#b8923a;--mk-fill:#fffdf3;--mk-ink:#14451f}
@@ -968,7 +970,7 @@ function introSched(){clearTimeout(iTm);
 function introGo(i,d,now){iSi=(i+INTRO_SL.length)%INTRO_SL.length;var el=$('slide');clearTimeout(iFx);
  function swap(){el.classList.remove('in','out');void el.offsetWidth;
   el.innerHTML=introHTML(LANG==="en"?INTRO_EN[iSi]:INTRO_SL[iSi]);el.style.setProperty('--dx',(-24*(d||1))+'px');el.classList.add('in');introSched()}
- if(now||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return swap();
+ if(now)return swap();
  clearTimeout(iTm);el.style.setProperty('--dx',(-24*(d||1))+'px');el.classList.remove('in');el.classList.add('out');iFx=setTimeout(swap,250)}
 $('themeBtn2').onclick=function(){$('themeBtn').onclick()};
 $('goBtn').onclick=function(){$('intro').classList.add('hide');$('mainWrap').classList.remove('hide');clearTimeout(iTm);scrollTo(0,0)};
@@ -2020,8 +2022,8 @@ var iv=setInterval(function(){
 <script src="ikhtibar.js?v=37"></script>
 <script src="mushafi.js?v=30"></script>
 <script src="harvest.js?v=9"></script>
-<script src="zad-stage.js?v=6"></script><script src="data/zad/series.js?v=7"></script><script src="zad-player.js?v=7"></script><script src="zad-map.js?v=4"></script><script src="icons.js?v=1"></script><script src="emoji.js?v=3"></script>
-<script src="guide.js?v=17"></script>
+<script src="zad-stage.js?v=6"></script><script src="data/zad/series.js?v=7"></script><script src="zad-player.js?v=8"></script><script src="zad-map.js?v=4"></script><script src="icons.js?v=1"></script><script src="emoji.js?v=3"></script>
+<script src="data/zad/extra.js?v=1"></script><script src="guide.js?v=19"></script><script src="zad-new.js?v=1"></script>
 <script src="dawud.js?v=2"></script>
 <script src="backup.js?v=2"></script>
 </body></html>
