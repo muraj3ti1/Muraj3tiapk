@@ -7,7 +7,7 @@
    أعلام التخزين: mtour1 (الجولة الكاملة)، mintro1 (مقدّمة «الجديد» للمستخدمين القدامى)، mgender1 (سؤال الجنس). */
 (function (G) {
   "use strict";
-  var D = document, EN = G.LANG === "en", KEY = "mintro1", TKEY = "mtour1", NKEY = "mnews4";
+  var D = document, EN = G.LANG === "en", KEY = "mintro1", TKEY = "mtour1", NKEY = "mnews6_taf", ZKEY = "mzad1";
   function H(a, e) { return EN ? e : a; }
   function $(i) { return D.getElementById(i); }
   function girl() { return !!(G.S && G.S.ch === "girl"); }
@@ -121,6 +121,11 @@
         else if (c.tab === "map" && c.hv !== undefined && HT()) { G.renderMap(); }
       } else if (c.hv !== undefined && HT()) { HT().view(c.hv ? "hv" : "wk"); }
       if (c.stg === true && hid("stg")) $("setBtn").click();
+      if (c.zad) {
+        var card = D.querySelector('#zadRoot img[src*="series-card"]');
+        if (c.zad === "list" && card) card.parentNode.click();
+        else if (c.zad === "home" && !card && G.ZadHome) G.ZadHome();
+      }
       if (c.reader === true && !readerOn()) { var q = navBtn("qurani"); if (q) q.click(); }
     } catch (e) {}
   }
@@ -177,6 +182,13 @@
       st("main", "وفي أسفل الصفحة شرح مفصل لـ«اقرأ» و«راجع» و«سمّع»، فارجع إليه إن نسيت.", "At the bottom there is a detailed explanation of Read, Review and Recite. Come back to it any time.", { sel: "#t-map .exs", need: true })
     ];
 
+    var fresh = [
+      st("mush", "محفوظاتي: " + GN("اضغط", "اضغطي") + " مطولًا على أي آية فيظهر زر «أضف إلى محفوظاتي»، " + GN("اضغطه", "اضغطيه") + " لحفظها. وتجد آياتك من القائمة ☰ ثم «محفوظاتي»، تفتح صفحتها بضغطة أو تحذفها متى شئت.", "Saved verses: press and hold any verse, then tap “أضف إلى محفوظاتي”. Find it under ☰ → “محفوظاتي”, where you can open its page or delete it.", { sel: "#mqMn" }),
+      st("mush", "تفسير الآية: " + GN("اضغط", "اضغطي") + " مطولًا على أي آية، ثم " + GN("اختر", "اختاري") + " «📖 تفسير الآية» لتظهر معاني كلماتها من «الميسر في غريب القرآن»، وتنقّل بين الآيات بزرّي السابقة والتالية.", "Verse meanings: press and hold any verse, then tap “📖 تفسير الآية” to see its word meanings (in Arabic)."),
+      st("mush", "أحكام التجويد: من القائمة ☰ ثم «أحكام التجويد» " + GN("اختر", "اختاري") + " حكمًا ليبقى وحده ملوَّنًا في الصفحة، وللرجوع إلى كل الألوان " + GN("اضغط", "اضغطي") + " الشريط الظاهر أسفلها.", "Tajweed rules: open ☰ → “أحكام التجويد” and pick a rule so only it stays coloured. Tap the bar at the bottom to bring all colours back.", { sel: "#mqMn" }),
+      st("mush", "البحث صار أرتب: ابحث في القرآن كله أو في السورة الحالية، وتجد عمليات بحثك الأخيرة محفوظة.", "Search is tidier: search the whole Quran or only the current surah, and your recent searches are kept.", { sel: "#mqSb" })
+    ];
+
     S.mushaf = [
       st("mush", mush === "rabee" ? "السلام عليكم، أنا ربيع! سأشرح لك «مصحفي»، المصحف الكامل على الشاشة." : "والآن إلى «مصحفي»، المصحف الكامل على الشاشة.",
         mush === "rabee" ? "Assalamu alaikum, I'm Rabee'! I'll show you “Mushaf”, the whole Mushaf on screen." : "Now on to “Mushaf”, the whole Mushaf on screen.", { ctx: { reader: true, stg: false }, wait: 700 }),
@@ -184,9 +196,8 @@
       st("mush", "اضغط على العنوان لتنتقل إلى موضع حفظي أو موضع مراجعتي أو آخر قراءة، أو إلى أي صفحة تريد.", "Tap the title to jump to your memorization spot, your review spot, your last reading, or any page.", { sel: "#mqTtl", wait: 450 }),
       st("mush", "وهذا للبحث عن أي كلمة في القرآن: اكتب حرفين على الأقل فتظهر لك الآيات.", "Search any word in the Quran: type at least two letters and the verses appear.", { sel: "#mqSb" }),
       st("mush", "وهذه القائمة (ثلاث شحطات): اضغط عليها فتظهر «إعدادات المصحف» وزر «؟» للمساعدة، وقد جمعناهما فيها لتتسع الشاشة.", "This is the menu (three stacked lines). Tap it to reveal “Mushaf settings” and the “?” help button. We gathered them here to free up space.", { sel: "#mqMn" }),
-      st("mush", "وفي إعدادات المصحف: ألوان التجويد، وخلفية الصفحة (ورقي أو أبيض أو ليلي أو أسود)، ولون الإطار، وحجم الخط، وتباعد الأسطر، وإبقاء الشاشة مضيئة.", "In Mushaf settings: tajweed colours, page background (paper, white, night, black), frame colour, text size, line spacing, and keeping the screen on.", { sel: "#mqMn" }),
+      st("mush", "وفي إعدادات المصحف: ألوان التجويد، وخلفية الصفحة (ورقي أو أبيض أو ليلي أو أسود)، ولون الإطار.", "In Mushaf settings: tajweed colours, page background (paper, white, night, black), frame colour.", { sel: "#mqMn" }),
       st("mush", "وجديدنا: «تخطيط المصحف وترتيب الصفحات». تختار بين «الأساسي» و«مصحف المدينة ١٤٠٥هـ (١٥ سطرًا)»، فيتغير توزيع الكلمات على الأسطر وبداية بعض الصفحات، والآيات هي نفسها.", "What's new: “Mushaf layout and page order”. Choose between “Default” and “Madinah Mushaf 1405 AH (15 lines)”. Words are split into lines differently and some pages begin elsewhere, while the verses stay the same.", { sel: "#mqMn" }),
-      st("mush", "وخيار «ملء الشاشة بلا فراغات» في إعدادات المصحف: وهو مفعّل افتراضيًا: تملأ الصفحة الشاشة كاملة، بلا فراغ في أعلاها ولا أسفلها، ويمكنك إيقافه متى شئت.", "The “Fill the screen (no gaps)” option in Mushaf settings is on by default: the page fills the whole screen with no empty space above or below, and you can turn it off any time.", { sel: "#mqMn" }),
       st("mush", "ودليل التجويد يشرح معاني الألوان والأحكام الثمانية والعشرين.", "The tajweed guide explains the colours and the 28 rules.", { sel: "#mqGd" }),
       st("mush", "وهذا اختصار لمهام اليوم، تنتقل منه إلى صفحة الحفظ أو المراجعة مباشرة.", "A shortcut to today's tasks, to jump straight to the page you need to memorize or review.", { sel: "#mqTk" }),
       st("mush", "أوضاع القراءة: «قراءة» للقراءة فقط، و«حفظ» لتكرار الصفحة تسع مرات وهو يعدّها لك، و«مراجعة» تُخفي الآيات لتتذكرها، و«تسميع» تقرأ فيه بصوتك ويتابعك التطبيق كلمةً كلمة.", "Reading modes: “Read” is for reading only, “Memorize” counts nine repetitions for you, “Review” hides the verses so you recall them, and “Recite” follows your voice word by word.", { sel: "#mqMd" }),
@@ -194,6 +205,8 @@
       st("mush", "وبزري + و− تكبّر الصفحة وتصغّرها.", "Use + and − to zoom the page in and out.", { sel: "#mqZc", need: true }),
       st("mush", "هذا كل ما في «مصحفي». أعيدك الآن إلى " + nm + ".", "That's everything in “Mushaf”. I'll hand you back to " + nm + ".", { ctx: { reader: false }, tourOnly: true, skip: function () { return who("mush") === who("main"); } })
     ];
+
+    S.mushaf.splice.apply(S.mushaf, [S.mushaf.length - 1, 0].concat(fresh.map(function (x) { return Object.assign({}, x); })));
 
     S.test = [
       st("main", "«اختباري» يختبر حفظك: تُتلى عليك آية بصوت قارئ تختاره، ثم " + GN("تُكمل", "تُكملين", "you complete") + " ما بعدها من حفظك.", "“Test” tests your memorization: a verse is recited by a reciter you choose, then you continue it from memory.", { sel: "#t-test .card > p.sub", ctx: { tab: "test", stg: false, reader: false }, wait: 500, need: true }),
@@ -220,15 +233,22 @@
       st("sett", "شكرًا لك! أعيدك الآن إلى " + nm + " ليخبرك عن الجديد.", "Thank you! I'll hand you back to " + nm + " to tell you what's new.", { tourOnly: true })
     ];
 
-    S.news = [
-      st("mush", mush === "rabee" ? "🔔 تنبيه! السلام عليكم، أنا ربيع، وعندي لك جديد في «مصحفي»." : "🔔 تنبيه! السلام عليكم، أنا بيان، وعندي لك جديد في «مصحفي».",
-        mush === "rabee" ? "🔔 Heads up! Assalamu alaikum, I'm Rabee', and I have news about “Mushaf”." : "🔔 Heads up! Assalamu alaikum, I'm Bayan, and I have news about “Mushaf”.", { ctx: { reader: true, stg: false }, wait: 700 }),
-      st("mush", "صار في أعلى الصفحة زر قائمة (ثلاث شحطات) يجمع «إعدادات المصحف» وزر «؟» للمساعدة.", "At the top there is now a menu button (three stacked lines) that gathers “Mushaf settings” and the “?” help button.", { sel: "#mqMn" }),
-      st("mush", "وفي الإعدادات ستجد «تخطيط المصحف وترتيب الصفحات»: بدّل بين «الأساسي» و«مصحف المدينة ١٤٠٥هـ (١٥ سطرًا)» متى شئت.", "In the settings you'll find “Mushaf layout and page order”: switch between “Default” and “Madinah Mushaf 1405 AH (15 lines)” any time.", { sel: "#mqMn" }),
-      st("mush", "وخيار «ملء الشاشة بلا فراغات» في الإعدادات: وهو مفعّل افتراضيًا: تملأ صفحة المصحف الشاشة كاملة، بلا فراغ فوق ولا تحت.", "And the “Fill the screen (no gaps)” option in the settings is on by default: the Mushaf page fills the whole screen with no empty space above or below.", { sel: "#mqMn" }),
-      st("sett", "🔔 وأنا مازن، ولي تنبيه أخير: إن شعرتَ ببطء في المسمّع الآلي أو في التطبيق، فننصحك بتفعيل «وضع الجهاز الضعيف» ليعمل التطبيق عندك بسرعة بإذن الله.", "🔔 And I'm Mazen, with one last tip: if the Auto Reciter or the app feels slow, we recommend turning on “Weak device mode” so the app runs fast on your phone, God willing.", { sel: "#tlWk", need: true, ctx: { stg: true, reader: false }, wait: 450 }),
-      st("sett", "وتجد هذا الشرح دائمًا في الإعدادات ← ❓ دليل الاستخدام. بارك الله فيك!", "You can always find this explanation again in Settings → ❓ User guide. May Allah bless you!", { last: true, lastLabel: H("تم", "Done") })
+    /* «زاد الحافظ»: الخطوة الأولى تنبيه بالعودة (مرة واحدة)، والباقي شرح يُعاد بزر «؟» وضمن الجولة */
+    var ZH = { tab: "how", stg: false, reader: false, zad: "home" }, ZL = { tab: "how", stg: false, reader: false, zad: "list" };
+    S.how = [
+      st("main", "🔔 تنبيه! خانة «زاد الحافظ» عادت من جديد، " + GN("تعالَ", "تعالَي") + " أعرّفك عليها.", "🔔 Heads up! “Zad Al-Hafiz” is back. Let me show you around.", { ctx: ZH, zadOnly: true }),
+      st("main", "في «زاد الحافظ» سلسلة «لذّة القرآن»: حلقات صوتية قصيرة بنمط القصص. " + GN("اضغط", "اضغطي") + " البطاقة لتدخل السلسلة.", "Zad Al-Hafiz holds the series “The Sweetness of the Quran”: short, story-style audio episodes. Tap the card to open it.", { sel: '#zadRoot img[src*="series-card"]', ctx: ZH }),
+      st("main", "كل حلقة مقسّمة إلى أقسام، وبعد كل قسم اختبار بسيط، ولكل إجابة صحيحة نجمة ⭐.", "Each episode is split into parts, each followed by a short quiz. Every correct answer earns a star ⭐.", { sel: "#zadRoot .sf-ep", ctx: ZL }),
+      st("main", "القسم التالي يُفتح بعد إنهاء السابق، والحلقة التالية تُفتح بعد إتمام أقسام التي قبلها.", "The next part unlocks when you finish the previous one, and the next episode unlocks when all parts before it are done.", { sel: "#zadRoot .sf-ep", ctx: ZL }),
+      st("main", "وداخل الحلقة زر «تنزيل للحضور بلا إنترنت»، لتسمعها متى شئت دون اتصال.", "Inside an episode there is a download button, so you can listen offline.", { ctx: ZL }),
+      st("main", "ولإعادة هذا الشرح " + GN("اضغط", "اضغطي") + " زر «؟» أعلى هذه الخانة.", "To see this again, tap the “?” button at the top of this section.", { sel: "#zadHelp", ctx: ZH })
     ];
+
+    S.news = [
+      st("mush", "🔔 جديد في «مصحفي»! إليك أربع إضافات باختصار.", "🔔 New in “Mushaf”! Four additions, briefly.")
+    ].concat(fresh.map(function (x) { var y = Object.assign({}, x); delete y.sel; return y; }), [
+      st("mush", "وتجد هذا الشرح دائمًا في «مصحفي» من القائمة ☰ ثم «؟». بارك الله فيك!", "You can always replay this in “Mushaf” from ☰ → “?”. May Allah bless you!")
+    ]);
 
     /* مازن يظهر عند تعذّر المسمّع الآلي ليوجّه المستخدم إلى الإعدادات المناسبة لهاتفه */
     S.weakhelp = [
@@ -481,6 +501,7 @@
     D.body.style.overflow = "";
     if (back) { applyCtx(mode === "full" ? { tab: "today", stg: false, reader: false, hv: false } : back); }
     if (mode === "full" || mode === "harvest") { try { localStorage.setItem(TKEY, "1"); localStorage.setItem(KEY, "1"); } catch (e) {} }
+    if (mode === "full" || mode === "zad") { try { localStorage.setItem(ZKEY, "1"); } catch (e) {} }
     if (mode === "full" || mode === "news") { try { localStorage.setItem(NKEY, "1"); } catch (e) {} }
     if (plan) { setTimeout(function () { try { G.MHarvest.open(); } catch (e) {} }, 380); }
     fin = false; steps = []; curEl = null; auto = false;
@@ -505,12 +526,12 @@
   }
 
   /* ===== التشغيل ===== */
-  var LISTS = { full: ["greet", "today", "map", "mushaf", "test", "settings", "harvest"], harvest: ["harvest"], news: ["news"], weak: ["weakhelp"] };
+  var LISTS = { full: ["greet", "today", "map", "mushaf", "test", "how", "settings", "harvest"], harvest: ["harvest"], news: ["news"], weak: ["weakhelp"], zad: ["how"] };
   function run(keys, md, isAuto) {
     if (ov && steps.length) return;
     if (isAuto) { try { localStorage.setItem("mflex_note_v1", "1"); } catch (e) {} var fn = $("flexNote"); if (fn) fn.classList.add("hide"); }
     var S = segs(), list = [];
-    keys.forEach(function (k) { (S[k] || []).forEach(function (s) { if (md === "full" || !s.tourOnly) list.push(s); }); });
+    keys.forEach(function (k) { (S[k] || []).forEach(function (s) { if ((md === "full" || !s.tourOnly) && (md === "zad" || !s.zadOnly)) list.push(s); }); });
     if (!list.length) return;
     mode = md; auto = !!isAuto; steps = list; idx = 0; back = snap(); fin = false;
     mkOv(); mountGroup(); go(0, 1);
@@ -541,8 +562,10 @@
   function tourSeen() { try { return !!localStorage.getItem(TKEY); } catch (e) { return true; } }
   function newsSeen() { try { return !!localStorage.getItem(NKEY); } catch (e) { return true; } }
   function introSeen() { try { return !!localStorage.getItem(KEY); } catch (e) { return true; } }
+  function zadSeen() { try { return !!localStorage.getItem(ZKEY); } catch (e) { return true; } }
   function busy() {
     if (ov) return true;
+    if (D.querySelector(".sf-pl, .zn-ov")) return true;
     if (D.querySelector(".tjg:not(.hide)") || readerOn() || D.querySelector(".mq.on") || D.querySelector(".dwd.on")) return true;
     var ids = ["hvM", "offAsk", "flexNote", "onb"], i;
     for (i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e && !e.classList.contains("hide")) return true; }
@@ -568,6 +591,9 @@
     } else if (!newsSeen() && (introSeen() || !hvActive())) {
       /* مازن ينبّه المستخدم القديم إلى الجديد في المسمّع الآلي مرة واحدة */
       autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && !busy()) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", true); } }, 900);
+    } else if (!zadSeen() && $("zadRoot")) {
+      /* تنبيه عودة «زاد الحافظ» مع شرحه: مرة واحدة */
+      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !zadSeen() && !busy()) { try { localStorage.setItem(ZKEY, "1"); } catch (e) {} run(LISTS.zad, "zad", false); } }, 900);
     }
   }
 
@@ -580,6 +606,13 @@
     var lab = H("دليل الاستخدام", "User guide"), b, p;
     if (!$("guideBtn") && $("homeBtn")) { b = mk("", "❓", lab); b.id = "guideBtn"; p = $("homeBtn").parentNode; p.insertBefore(b, p.firstChild); }
     if (!$("guideBtn2") && $("setBtn2")) { b = mk("", "❓", lab, "home"); b.id = "guideBtn2"; p = $("setBtn2").parentNode; p.insertBefore(b, p.firstChild); }
+    /* زر «؟» أعلى خانة «زاد الحافظ»: خارج zadRoot كي لا يُمحى عند إعادة رسمها */
+    var zr = $("zadRoot");
+    if (zr && !$("zadHelp")) {
+      b = mk("", EN ? "?" : "؟", lab, "how"); b.id = "zadHelp";
+      b.style.cssText = "display:block;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0 0 8px;margin-inline-start:auto;border-radius:50%;font-size:22px;font-weight:800";
+      zr.parentNode.insertBefore(b, zr);
+    }
     var su = $("setup");
     if (su && !su.querySelector(".gd-lb")) { var h = su.querySelector("h2"); if (h) h.insertAdjacentElement("afterend", mk("gd-lb", "❓ " + lab, lab, "setup")); }
     [["stg", "settings"], ["auth", "auth"], ["acct", "acct"]].forEach(function (a) {
