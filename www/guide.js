@@ -7,7 +7,7 @@
    أعلام التخزين: mtour1 (الجولة الكاملة)، mintro1 (مقدّمة «الجديد» للمستخدمين القدامى)، mgender1 (سؤال الجنس). */
 (function (G) {
   "use strict";
-  var D = document, EN = G.LANG === "en", KEY = "mintro1", TKEY = "mtour1", NKEY = "mnews6_taf", ZKEY = "mzad1";
+  var D = document, EN = G.LANG === "en", KEY = "mintro1", TKEY = "mtour1", NKEY = "mnews8", ZKEY = "mzad1";
   function H(a, e) { return EN ? e : a; }
   function $(i) { return D.getElementById(i); }
   function girl() { return !!(G.S && G.S.ch === "girl"); }
@@ -189,6 +189,11 @@
       st("mush", "البحث صار أرتب: ابحث في القرآن كله أو في السورة الحالية، وتجد عمليات بحثك الأخيرة محفوظة.", "Search is tidier: search the whole Quran or only the current surah, and your recent searches are kept.", { sel: "#mqSb" })
     ];
 
+    fresh.push(
+      st("mush", "الطريقة: من القائمة ☰ ثم «الطريقة» تقرأ كيف تحفظ وتراجع.", "Method: open ☰ → “الطريقة” to read how to memorize and review.", { sel: "#mqMn" }),
+      st("mush", "دليل التجويد: من القائمة ☰ ثم «أحكام التجويد» ثم «دليل التجويد».", "Tajweed guide: ☰ → “أحكام التجويد” → “دليل التجويد”.", { sel: "#mqMn" }));
+    fresh.forEach(function (x) { x.ctx = x.ctx || { reader: true, stg: false }; x.sel = x.sel || (/☰/.test(x.t) ? "#mqMn" : "#mqBd"); x.wait = x.wait || 500; });
+
     S.mushaf = [
       st("mush", mush === "rabee" ? "السلام عليكم، أنا ربيع! سأشرح لك «مصحفي»، المصحف الكامل على الشاشة." : "والآن إلى «مصحفي»، المصحف الكامل على الشاشة.",
         mush === "rabee" ? "Assalamu alaikum, I'm Rabee'! I'll show you “Mushaf”, the whole Mushaf on screen." : "Now on to “Mushaf”, the whole Mushaf on screen.", { ctx: { reader: true, stg: false }, wait: 700 }),
@@ -211,6 +216,7 @@
     S.test = [
       st("main", "«اختباري» يختبر حفظك: تُتلى عليك آية بصوت قارئ تختاره، ثم " + GN("تُكمل", "تُكملين", "you complete") + " ما بعدها من حفظك.", "“Test” tests your memorization: a verse is recited by a reciter you choose, then you continue it from memory.", { sel: "#t-test .card > p.sub", ctx: { tab: "test", stg: false, reader: false }, wait: 500, need: true }),
       st("main", "اختر القارئ من البطاقات: المنشاوي، وسلمان المطيري، ومحمد اللحيدان، وهيثم الدخين، ومحمود الحصري.", "Pick a reciter from the cards: Minshawi, Salman al-Mutairi, Muhammad al-Luhaidan, Haitham al-Dukhain and Mahmoud al-Husary.", { sel: "#ikR", need: true }),
+      st("main", "عند اختيار «بدون قارئ (مكتوبة)» ثم «الكلمة الأولى» تظهر لك الكلمة الأولى مع اسم السورة فقط دون رقم الآية، وعليك أن " + GN("تقرأ", "تقرئي") + " الآية من أولها وتكمل ما بعدها.", "In written mode with “first word”, you see the first word and the surah name only, not the verse number. Recite from the start of that verse."),
       st("main", "وحدّد ما تريد اختباره: كل محفوظك، أو سورًا، أو أجزاء، أو أحزابًا، أو صفحات، ويمكنك جمع أكثر من نطاق.", "Choose what to be tested on: everything you memorized, surahs, juz, hizb or pages. You can combine several ranges.", { sel: "#ikScBox", need: true }),
       st("main", "وهنا عدد الاختبارات في الجلسة الواحدة، أي كم آية تُسأل.", "Here is the number of questions in one session, i.e. how many verses you are asked.", { sel: "#ikN", need: true }),
       st("main", "وبعد الآية تُكمل عددًا من الآيات من ١ إلى ٥ دفعة واحدة، أو تُكمل إلى آخر الصفحة.", "After the verse you complete from 1 to 5 verses at once, or all the way to the end of the page.", { sel: "#ikM", need: true }),
@@ -244,10 +250,12 @@
       st("main", "ولإعادة هذا الشرح " + GN("اضغط", "اضغطي") + " زر «؟» أعلى هذه الخانة.", "To see this again, tap the “?” button at the top of this section.", { sel: "#zadHelp", ctx: ZH })
     ];
 
+    var TS = { tab: "test", stg: false, reader: false };
     S.news = [
-      st("mush", "🔔 جديد في «مصحفي»! إليك أربع إضافات باختصار.", "🔔 New in “Mushaf”! Four additions, briefly.")
-    ].concat(fresh.map(function (x) { var y = Object.assign({}, x); delete y.sel; return y; }), [
-      st("mush", "وتجد هذا الشرح دائمًا في «مصحفي» من القائمة ☰ ثم «؟». بارك الله فيك!", "You can always replay this in “Mushaf” from ☰ → “?”. May Allah bless you!")
+      st("mush", "🔔 جديد في «مصحفي»! تنقّل بالأسهم لترى الإضافات.", "🔔 New in “Mushaf”! Use the arrows to see what's new.", { ctx: { reader: true, stg: false }, wait: 700 })
+    ].concat(fresh.map(function (x) { return Object.assign({}, x); }), [
+      st("main", "والجديد في «اختباري»: عند اختيار «بدون قارئ (مكتوبة)» تختفي أسهم القراء ونقاطهم.", "New in “Test”: in written mode the reciter arrows and dots are gone.", { sel: '#t-test [data-na="1"]', ctx: TS, wait: 600 }),
+      st("main", "ومع خيار «الكلمة الأولى» يظهر لك اسم السورة فقط دون رقم الآية.", "With “first word” you see the surah name only, without the verse number.", { sel: '#t-test [data-sh="first"], #t-test [data-na="1"]', ctx: TS, wait: 400 })
     ]);
 
     /* مازن يظهر عند تعذّر المسمّع الآلي ليوجّه المستخدم إلى الإعدادات المناسبة لهاتفه */
@@ -578,7 +586,7 @@
     if (ov || autoTm || !G.S) return;
     /* التنبيه الجديد (ربيع ثم مازن) يخصّ «مصحفي»: يظهر مرة واحدة أيضًا إن كان القارئ فتح المصحف قبل أن يرى الصفحة الرئيسية */
     if (tourSeen() && !newsSeen() && D.querySelector(".mq.on") && !D.querySelector(".mq-sh.on, .mq-sea.on")) {
-      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && D.querySelector(".mq.on") && !D.querySelector(".mq-sh.on, .mq-sea.on")) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", true); } }, 1200);
+      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && D.querySelector(".mq.on") && !D.querySelector(".mq-sh.on, .mq-sea.on")) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", false); } }, 1200);
       return;
     }
     var mw = $("mainWrap"), su = $("setup");
@@ -590,7 +598,7 @@
       autoTm = setTimeout(function () { autoTm = 0; if (!ov && !introSeen() && !busy() && hvActive()) { try { localStorage.setItem(KEY, "1"); } catch (e) {} run(LISTS.harvest, "harvest", true); } }, 900);
     } else if (!newsSeen() && (introSeen() || !hvActive())) {
       /* مازن ينبّه المستخدم القديم إلى الجديد في المسمّع الآلي مرة واحدة */
-      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && !busy()) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", true); } }, 900);
+      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && !busy()) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", false); } }, 900);
     } else if (!zadSeen() && $("zadRoot")) {
       /* تنبيه عودة «زاد الحافظ» مع شرحه: مرة واحدة */
       autoTm = setTimeout(function () { autoTm = 0; if (!ov && !zadSeen() && !busy()) { try { localStorage.setItem(ZKEY, "1"); } catch (e) {} run(LISTS.zad, "zad", false); } }, 900);
