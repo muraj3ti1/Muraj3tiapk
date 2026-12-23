@@ -7,7 +7,7 @@
    أعلام التخزين: mtour1 (الجولة الكاملة)، mintro1 (مقدّمة «الجديد» للمستخدمين القدامى)، mgender1 (سؤال الجنس). */
 (function (G) {
   "use strict";
-  var D = document, EN = G.LANG === "en", KEY = "mintro1", TKEY = "mtour1", NKEY = "mnews4", ZKEY = "mzad1";
+  var D = document, EN = G.LANG === "en", KEY = "mintro1", TKEY = "mtour1", NKEY = "mnews8", ZKEY = "mzad1";
   function H(a, e) { return EN ? e : a; }
   function $(i) { return D.getElementById(i); }
   function girl() { return !!(G.S && G.S.ch === "girl"); }
@@ -182,6 +182,18 @@
       st("main", "وفي أسفل الصفحة شرح مفصل لـ«اقرأ» و«راجع» و«سمّع»، فارجع إليه إن نسيت.", "At the bottom there is a detailed explanation of Read, Review and Recite. Come back to it any time.", { sel: "#t-map .exs", need: true })
     ];
 
+    var fresh = [
+      st("mush", "محفوظاتي: " + GN("اضغط", "اضغطي") + " مطولًا على أي آية فيظهر زر «أضف إلى محفوظاتي»، " + GN("اضغطه", "اضغطيه") + " لحفظها. وتجد آياتك من القائمة ☰ ثم «محفوظاتي»، تفتح صفحتها بضغطة أو تحذفها متى شئت.", "Saved verses: press and hold any verse, then tap “أضف إلى محفوظاتي”. Find it under ☰ → “محفوظاتي”, where you can open its page or delete it.", { sel: "#mqMn" }),
+      st("mush", "تفسير الآية: " + GN("اضغط", "اضغطي") + " مطولًا على أي آية، ثم " + GN("اختر", "اختاري") + " «📖 تفسير الآية» لتظهر معاني كلماتها من «الميسر في غريب القرآن»، وتنقّل بين الآيات بزرّي السابقة والتالية.", "Verse meanings: press and hold any verse, then tap “📖 تفسير الآية” to see its word meanings (in Arabic)."),
+      st("mush", "أحكام التجويد: من القائمة ☰ ثم «أحكام التجويد» " + GN("اختر", "اختاري") + " حكمًا ليبقى وحده ملوَّنًا في الصفحة، وللرجوع إلى كل الألوان " + GN("اضغط", "اضغطي") + " الشريط الظاهر أسفلها.", "Tajweed rules: open ☰ → “أحكام التجويد” and pick a rule so only it stays coloured. Tap the bar at the bottom to bring all colours back.", { sel: "#mqMn" }),
+      st("mush", "البحث صار أرتب: ابحث في القرآن كله أو في السورة الحالية، وتجد عمليات بحثك الأخيرة محفوظة.", "Search is tidier: search the whole Quran or only the current surah, and your recent searches are kept.", { sel: "#mqSb" })
+    ];
+
+    fresh.push(
+      st("mush", "الطريقة: من القائمة ☰ ثم «الطريقة» تقرأ كيف تحفظ وتراجع.", "Method: open ☰ → “الطريقة” to read how to memorize and review.", { sel: "#mqMn" }),
+      st("mush", "دليل التجويد: من القائمة ☰ ثم «أحكام التجويد» ثم «دليل التجويد».", "Tajweed guide: ☰ → “أحكام التجويد” → “دليل التجويد”.", { sel: "#mqMn" }));
+    fresh.forEach(function (x) { x.ctx = x.ctx || { reader: true, stg: false }; x.sel = x.sel || (/☰/.test(x.t) ? "#mqMn" : "#mqBd"); x.wait = x.wait || 500; });
+
     S.mushaf = [
       st("mush", mush === "rabee" ? "السلام عليكم، أنا ربيع! سأشرح لك «مصحفي»، المصحف الكامل على الشاشة." : "والآن إلى «مصحفي»، المصحف الكامل على الشاشة.",
         mush === "rabee" ? "Assalamu alaikum, I'm Rabee'! I'll show you “Mushaf”, the whole Mushaf on screen." : "Now on to “Mushaf”, the whole Mushaf on screen.", { ctx: { reader: true, stg: false }, wait: 700 }),
@@ -189,10 +201,8 @@
       st("mush", "اضغط على العنوان لتنتقل إلى موضع حفظي أو موضع مراجعتي أو آخر قراءة، أو إلى أي صفحة تريد.", "Tap the title to jump to your memorization spot, your review spot, your last reading, or any page.", { sel: "#mqTtl", wait: 450 }),
       st("mush", "وهذا للبحث عن أي كلمة في القرآن: اكتب حرفين على الأقل فتظهر لك الآيات.", "Search any word in the Quran: type at least two letters and the verses appear.", { sel: "#mqSb" }),
       st("mush", "وهذه القائمة (ثلاث شحطات): اضغط عليها فتظهر «إعدادات المصحف» وزر «؟» للمساعدة، وقد جمعناهما فيها لتتسع الشاشة.", "This is the menu (three stacked lines). Tap it to reveal “Mushaf settings” and the “?” help button. We gathered them here to free up space.", { sel: "#mqMn" }),
-      st("mush", "وفي إعدادات المصحف: ألوان التجويد، وخلفية الصفحة (ورقي أو أبيض أو ليلي أو أسود)، ولون الإطار، وحجم الخط، وتباعد الأسطر، وإبقاء الشاشة مضيئة.", "In Mushaf settings: tajweed colours, page background (paper, white, night, black), frame colour, text size, line spacing, and keeping the screen on.", { sel: "#mqMn" }),
+      st("mush", "وفي إعدادات المصحف: ألوان التجويد، وخلفية الصفحة (ورقي أو أبيض أو ليلي أو أسود)، ولون الإطار.", "In Mushaf settings: tajweed colours, page background (paper, white, night, black), frame colour.", { sel: "#mqMn" }),
       st("mush", "وجديدنا: «تخطيط المصحف وترتيب الصفحات». تختار بين «الأساسي» و«مصحف المدينة ١٤٠٥هـ (١٥ سطرًا)»، فيتغير توزيع الكلمات على الأسطر وبداية بعض الصفحات، والآيات هي نفسها.", "What's new: “Mushaf layout and page order”. Choose between “Default” and “Madinah Mushaf 1405 AH (15 lines)”. Words are split into lines differently and some pages begin elsewhere, while the verses stay the same.", { sel: "#mqMn" }),
-      st("mush", "وخيار «ملء الشاشة بلا فراغات» في إعدادات المصحف: وهو مفعّل افتراضيًا: تملأ الصفحة الشاشة كاملة، بلا فراغ في أعلاها ولا أسفلها، ويمكنك إيقافه متى شئت.", "The “Fill the screen (no gaps)” option in Mushaf settings is on by default: the page fills the whole screen with no empty space above or below, and you can turn it off any time.", { sel: "#mqMn" }),
-      st("mush", "ودليل التجويد يشرح معاني الألوان والأحكام الثمانية والعشرين.", "The tajweed guide explains the colours and the 28 rules.", { sel: "#mqGd" }),
       st("mush", "وهذا اختصار لمهام اليوم، تنتقل منه إلى صفحة الحفظ أو المراجعة مباشرة.", "A shortcut to today's tasks, to jump straight to the page you need to memorize or review.", { sel: "#mqTk" }),
       st("mush", "أوضاع القراءة: «قراءة» للقراءة فقط، و«حفظ» لتكرار الصفحة تسع مرات وهو يعدّها لك، و«مراجعة» تُخفي الآيات لتتذكرها، و«تسميع» تقرأ فيه بصوتك ويتابعك التطبيق كلمةً كلمة.", "Reading modes: “Read” is for reading only, “Memorize” counts nine repetitions for you, “Review” hides the verses so you recall them, and “Recite” follows your voice word by word.", { sel: "#mqMd" }),
       st("mush", "وهنا السهمان لتقليب الصفحات، وقائمتان للانتقال إلى أي سورة أو جزء.", "Here are the page arrows and two menus to jump to any surah or juz.", { sel: "#mqBot .mq-r1" }),
@@ -200,9 +210,12 @@
       st("mush", "هذا كل ما في «مصحفي». أعيدك الآن إلى " + nm + ".", "That's everything in “Mushaf”. I'll hand you back to " + nm + ".", { ctx: { reader: false }, tourOnly: true, skip: function () { return who("mush") === who("main"); } })
     ];
 
+    S.mushaf.splice.apply(S.mushaf, [S.mushaf.length - 1, 0].concat(fresh.map(function (x) { return Object.assign({}, x); })));
+
     S.test = [
       st("main", "«اختباري» يختبر حفظك: تُتلى عليك آية بصوت قارئ تختاره، ثم " + GN("تُكمل", "تُكملين", "you complete") + " ما بعدها من حفظك.", "“Test” tests your memorization: a verse is recited by a reciter you choose, then you continue it from memory.", { sel: "#t-test .card > p.sub", ctx: { tab: "test", stg: false, reader: false }, wait: 500, need: true }),
       st("main", "اختر القارئ من البطاقات: المنشاوي، وسلمان المطيري، ومحمد اللحيدان، وهيثم الدخين، ومحمود الحصري.", "Pick a reciter from the cards: Minshawi, Salman al-Mutairi, Muhammad al-Luhaidan, Haitham al-Dukhain and Mahmoud al-Husary.", { sel: "#ikR", need: true }),
+      st("main", "عند اختيار «بدون قارئ (مكتوبة)» ثم «الكلمة الأولى» تظهر لك الكلمة الأولى مع اسم السورة فقط دون رقم الآية، وعليك أن " + GN("تقرأ", "تقرئي") + " الآية من أولها وتكمل ما بعدها.", "In written mode with “first word”, you see the first word and the surah name only, not the verse number. Recite from the start of that verse."),
       st("main", "وحدّد ما تريد اختباره: كل محفوظك، أو سورًا، أو أجزاء، أو أحزابًا، أو صفحات، ويمكنك جمع أكثر من نطاق.", "Choose what to be tested on: everything you memorized, surahs, juz, hizb or pages. You can combine several ranges.", { sel: "#ikScBox", need: true }),
       st("main", "وهنا عدد الاختبارات في الجلسة الواحدة، أي كم آية تُسأل.", "Here is the number of questions in one session, i.e. how many verses you are asked.", { sel: "#ikN", need: true }),
       st("main", "وبعد الآية تُكمل عددًا من الآيات من ١ إلى ٥ دفعة واحدة، أو تُكمل إلى آخر الصفحة.", "After the verse you complete from 1 to 5 verses at once, or all the way to the end of the page.", { sel: "#ikM", need: true }),
@@ -236,15 +249,13 @@
       st("main", "ولإعادة هذا الشرح " + GN("اضغط", "اضغطي") + " زر «؟» أعلى هذه الخانة.", "To see this again, tap the “?” button at the top of this section.", { sel: "#zadHelp", ctx: ZH })
     ];
 
+    var TS = { tab: "test", stg: false, reader: false };
     S.news = [
-      st("mush", mush === "rabee" ? "🔔 تنبيه! السلام عليكم، أنا ربيع، وعندي لك جديد في «مصحفي»." : "🔔 تنبيه! السلام عليكم، أنا بيان، وعندي لك جديد في «مصحفي».",
-        mush === "rabee" ? "🔔 Heads up! Assalamu alaikum, I'm Rabee', and I have news about “Mushaf”." : "🔔 Heads up! Assalamu alaikum, I'm Bayan, and I have news about “Mushaf”.", { ctx: { reader: true, stg: false }, wait: 700 }),
-      st("mush", "صار في أعلى الصفحة زر قائمة (ثلاث شحطات) يجمع «إعدادات المصحف» وزر «؟» للمساعدة.", "At the top there is now a menu button (three stacked lines) that gathers “Mushaf settings” and the “?” help button.", { sel: "#mqMn" }),
-      st("mush", "وفي الإعدادات ستجد «تخطيط المصحف وترتيب الصفحات»: بدّل بين «الأساسي» و«مصحف المدينة ١٤٠٥هـ (١٥ سطرًا)» متى شئت.", "In the settings you'll find “Mushaf layout and page order”: switch between “Default” and “Madinah Mushaf 1405 AH (15 lines)” any time.", { sel: "#mqMn" }),
-      st("mush", "وخيار «ملء الشاشة بلا فراغات» في الإعدادات: وهو مفعّل افتراضيًا: تملأ صفحة المصحف الشاشة كاملة، بلا فراغ فوق ولا تحت.", "And the “Fill the screen (no gaps)” option in the settings is on by default: the Mushaf page fills the whole screen with no empty space above or below.", { sel: "#mqMn" }),
-      st("sett", "🔔 وأنا مازن، ولي تنبيه أخير: إن شعرتَ ببطء في المسمّع الآلي أو في التطبيق، فننصحك بتفعيل «وضع الجهاز الضعيف» ليعمل التطبيق عندك بسرعة بإذن الله.", "🔔 And I'm Mazen, with one last tip: if the Auto Reciter or the app feels slow, we recommend turning on “Weak device mode” so the app runs fast on your phone, God willing.", { sel: "#tlWk", need: true, ctx: { stg: true, reader: false }, wait: 450 }),
-      st("sett", "وتجد هذا الشرح دائمًا في الإعدادات ← ❓ دليل الاستخدام. بارك الله فيك!", "You can always find this explanation again in Settings → ❓ User guide. May Allah bless you!", { last: true, lastLabel: H("تم", "Done") })
-    ];
+      st("mush", "🔔 جديد في «مصحفي»! تنقّل بالأسهم لترى الإضافات.", "🔔 New in “Mushaf”! Use the arrows to see what's new.", { ctx: { reader: true, stg: false }, wait: 700 })
+    ].concat(fresh.map(function (x) { return Object.assign({}, x); }), [
+      st("main", "والجديد في «اختباري»: عند اختيار «بدون قارئ (مكتوبة)» تختفي أسهم القراء ونقاطهم.", "New in “Test”: in written mode the reciter arrows and dots are gone.", { sel: '#t-test [data-na="1"]', ctx: TS, wait: 600 }),
+      st("main", "ومع خيار «الكلمة الأولى» يظهر لك اسم السورة فقط دون رقم الآية.", "With “first word” you see the surah name only, without the verse number.", { sel: '#t-test [data-sh="first"], #t-test [data-na="1"]', ctx: TS, wait: 400 })
+    ]);
 
     /* مازن يظهر عند تعذّر المسمّع الآلي ليوجّه المستخدم إلى الإعدادات المناسبة لهاتفه */
     S.weakhelp = [
@@ -561,7 +572,7 @@
   function zadSeen() { try { return !!localStorage.getItem(ZKEY); } catch (e) { return true; } }
   function busy() {
     if (ov) return true;
-    if (D.querySelector(".sf-pl")) return true;
+    if (D.querySelector(".sf-pl, .zn-ov")) return true;
     if (D.querySelector(".tjg:not(.hide)") || readerOn() || D.querySelector(".mq.on") || D.querySelector(".dwd.on")) return true;
     var ids = ["hvM", "offAsk", "flexNote", "onb"], i;
     for (i = 0; i < ids.length; i++) { var e = $(ids[i]); if (e && !e.classList.contains("hide")) return true; }
@@ -574,7 +585,7 @@
     if (ov || autoTm || !G.S) return;
     /* التنبيه الجديد (ربيع ثم مازن) يخصّ «مصحفي»: يظهر مرة واحدة أيضًا إن كان القارئ فتح المصحف قبل أن يرى الصفحة الرئيسية */
     if (tourSeen() && !newsSeen() && D.querySelector(".mq.on") && !D.querySelector(".mq-sh.on, .mq-sea.on")) {
-      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && D.querySelector(".mq.on") && !D.querySelector(".mq-sh.on, .mq-sea.on")) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", true); } }, 1200);
+      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && D.querySelector(".mq.on") && !D.querySelector(".mq-sh.on, .mq-sea.on")) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", false); } }, 1200);
       return;
     }
     var mw = $("mainWrap"), su = $("setup");
@@ -586,7 +597,7 @@
       autoTm = setTimeout(function () { autoTm = 0; if (!ov && !introSeen() && !busy() && hvActive()) { try { localStorage.setItem(KEY, "1"); } catch (e) {} run(LISTS.harvest, "harvest", true); } }, 900);
     } else if (!newsSeen() && (introSeen() || !hvActive())) {
       /* مازن ينبّه المستخدم القديم إلى الجديد في المسمّع الآلي مرة واحدة */
-      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && !busy()) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", true); } }, 900);
+      autoTm = setTimeout(function () { autoTm = 0; if (!ov && !newsSeen() && !busy()) { try { localStorage.setItem(NKEY, "1"); } catch (e) {} run(LISTS.news, "news", false); } }, 900);
     } else if (!zadSeen() && $("zadRoot")) {
       /* تنبيه عودة «زاد الحافظ» مع شرحه: مرة واحدة */
       autoTm = setTimeout(function () { autoTm = 0; if (!ov && !zadSeen() && !busy()) { try { localStorage.setItem(ZKEY, "1"); } catch (e) {} run(LISTS.zad, "zad", false); } }, 900);
